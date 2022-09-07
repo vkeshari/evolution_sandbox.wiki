@@ -30,6 +30,8 @@ It is the author's sincere and unwavering belief that the Caste System was and c
 
 ## Motivation: A Short Story
 
+### How did it happen?
+
 I have always wondered if the caste system:
 * naturally came into existence as groups of migrants assimilated into Indian society over thousands of years, or
 * was designed as a way to specialize society into four distinct branches in the hopes of creating some kind of super-society?
@@ -86,3 +88,105 @@ We are not trying to do any of that here.**
 There is a lot of science to be done, so without further trying-very-hard-to-show-you-that-I-am-a-good-person-please-dont-send-me-death-threats-on-twitter, I give you
 
 # The Evolution Sandbox
+
+## Sandbox v0.1: Introduction to Genetic Algorithms
+
+Our sandbox consists of a `World`. <br>
+Everyone lives in the `World` and everything happens in the `World`.
+
+* The `World` has a fixed population `N` at any given time.
+* There is one `Assignment`(or task that an `Individual` can do).
+* Each `Individual` is represented by a `Genome`, a real-valued number between `0` and `1`.
+  * This number represents the `Fitness` (or productivity) of this `Individual` at doing the `Assignment`.
+* The `Population` contains the entire set of `N` `Individual`s in the population, each represented by their own `Genome`.
+
+> If an `Individual` represents a person in the sandbox, its `Genome` represents that person's genetic code, or DNA, that describes the person's traits and characteristics. These are the traits and characteristics they will pass to their offspring.
+> 
+> Note that actual human DNA contains 3 billion nucleotide pairs, and a person's "fitness" at a task can be a result of a hotpot of factors like nature, nurture, environment, motivation and possibly many other things science hasn't even discovered yet that are not passed between generations as traits and characteristics.
+> 
+> And  let's remind ourselves, once again, that this is only a simulation.<br>
+> In our simulation, one number and that number alone represents an `Individual`'s `Fitness` at the `Assignment`.
+
+Each `Individual` does the following during its lifetime:
+
+1. Work
+    1. Works on the `Assignment`,
+    2. Is assigned a `Fitness`, equal to its productivity on the task.
+2. Reproduction
+    1. Makes itself available for reproduction with other `Individual`s,
+    2. Reproduces zero or more times.
+3. Retirement
+
+> In the real world, people don't all reproduce zero or more times at random and all at once, and they don't immediately retire thereafter.
+> In our sandbox, that's exactly what happens. Our `Individual`s work to their full potential at `Assignment`, then reproduce with potentially many other randomly picked partners, and die (or retire) immediately thereafter. They're less human and more salmon.
+
+During Reproduction:
+* Reproducing `Individual`s are chosen from the `Population` in pairs at random. Repetitions are allowed.
+  * Those with higher `Fitness` have a higher chance of getting picked, but everyone gets a non-zero chance.
+* `N` new `Individual`s are created.
+* Each `Individual`'s `Genome` is a value between its parent's `Genome` values.
+  * It can be any value between the two but there is a higher chance of it being closer to one of the two. This is called `Crossover`.
+  * It also has a very small chance of changing into any value between `0` and `1`. This is called `Mutation`.
+
+> There is no concept of a gender in the sandbox (it was written in San Francisco).
+> In all seriousness though, there really is no value in representing gender in our sandbox in a population of fixed size `N`, where changing gender ratios do not matter.
+> 
+> There is no concept of marriage either. Anyone can reproduce with anyone else, and at random.
+
+> Note that because only `N` new individuals are needed in a new `Generation` and they are picked randomly, some `Individual`s in the current generation may not be picked for reproduction at all, especially if they have low `Fitness`. Their traits and characteristics will simply cease to exist, and we press `F` to pay our respects.
+
+> Both `Crossover` and `Mutation` are real-world processes that happen during sexual reproduction. The processes described above are very simplified versions of the actual way babies are made.
+
+When Reproduction finishes:
+* All `N` existing `Individual`s in the `Population` die.
+* All `N` newly created `Individual`s become members of the `Population`.
+* We call each set of `N` `Individual`s that are alive together at a time a `Generation`.
+
+> It is important to understand that picking `Individual`s for reproduction based on their `Fitness`, and `Crossover` and `Mutation` between them to create a new `Generation` are all independent random process.
+> * `Individual`s are chosen at random. It is even possible for the `Individual` with the lowest `Fitness` to be picked for reproduction all `N` times (but it is extremely unlikely).
+> * The new `Genome` created from `Crossover` between two `Genome`s is a value chosen between its parents' values at random each time. Any value can be picked, often the same one as one of the parents. A new value, randomly picked, and with random chance, can replace this `Genome` through `Mutation`.
+> 
+> In other words,
+> * Every `Genome` value in every`Individual` created through `Crossover` and `Mutation` between every pair of `Individual`s in every `Generation` during every `Iteration`.. Every single one of them has been created from a large no. of successive random processes.
+> * The `Genome` values are not and can not be pre-determined to produce a particular result that we want to see. It is a truly random simulation.
+> * The `Population` can look like any possible set of `Individual`s after any no. of `Iteration`s. Every single outcome has a nonzero chance of occurring in any `Generation`.
+
+One sequence of Work on an `Assignment` followed by Reproduction with `Crossover` and `Mutation` of all `Individual`s in the `Population` is known as an `Iteration`.
+
+The `Population` is said to Evolve as it changes with each successive `Iteration`.
+
+## Simulation v0.1
+
+Using shiny computer technology, we can simulate `Iteration` after `Iteration` on a `Population` as described above. Also
+* We can look at the `Genome` of each `Individual` in the `Population`.
+* We can look at how the `Genome` of the `Individual`s in each `Generation` changes.
+* We can record how the `Population Fitness` (the average `Fitness` of `Individual`s in a `Population`) changes over the course of many hundreds of `Iteration`s.
+
+And we will now do exactly these things.
+
+### Initial Population
+Let's start with a `Population` of `N = 10` `Individual`s.
+
+The randomly initialized `Genome` or `Fitness` of each `Individual` is shown below.
+
+### Iteration 01
+We start with `Assignment`. Each `Individual` does its task with `Genome` productivity and is assigned the same value as its `Fitness`.
+
+Let's now order the `Individual`s in decreasing order of their `Fitness`. `Individual`s higher on this list have a higher chance to reproduce than others.
+
+Let's now simulate `Crossover` and `Mutation` between `N = 10` random pairs of `Individual`s from the `Population` with chances of getting picked as defined earlier.
+
+We get the following new `Generation`, which becomes the new `Population`.
+
+The `Iteration` is complete.
+
+### Iteration 02
+We follow all the above steps again on this new `Population`.
+
+Here are the `Genome`s sorted by `Fitness`.
+
+And the new `Generation` created from them.
+
+### Iteration 03
+
+> Those familiar with agent-based machine learning may identify the steps of `Crossover` and `Mutation` as exploitation and exploration respectively and see where this is going.
