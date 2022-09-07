@@ -59,9 +59,9 @@ Every ancient civilization understood evolution. Humans may have understood evol
 You don't need to understand math, biology or any other modern science to understand how evolution works. <br>
 Humans have been selectively breeding horses, canines, livestock and you-name-it for millenia. They have been talking about how much their babies look like each of the parents for millenia. They have been seeing their children grow up to have personalities that are derivatives of their own, always some from the father and some from the mother, for millenia.
 
-Many, many people over the ages would have independently made the natural deduction that if qualities and traits are passed from one generation to the next, then there is a small part of every single one of their ancestors in them. That they had now passed those qualities and traits to their children. And that those qualities and traits could be thought of like this non-material and eternal thing that, unlike a human body that dies, has been passing from one body to the next through their entire lineage and will continue to do so for eternity. Some may have written books about it and called it something fancy-sounding like an _aatma_ or something.
+Many, many people over the ages would have independently made the natural deduction that if qualities and traits are passed from one generation to the next, then there is a small part of every single one of their ancestors in them. That they had now passed those qualities and traits to their children. And that those qualities and traits could be thought of like this non-material and eternal thing that, unlike a human body that dies, has been passing from one body to the next through their entire lineage and will continue to do so for eternity. Some may have even written a book or two about it and given it some fancy-sounding name like an _aatma_ or something cool like that.
 
-So yes, I am saying that the concept of evolution has been well understood by humans forever. <br>
+Yes, I am saying that the concept of evolution has been well understood by humans forever. <br>
 What was so revolutionary about Darwin's work was the insight that ALL life on Earth was the result of evolution and that YOU! yes, YOU! Man who has been breeding horses for life, YOU share a common ancestor with every horse. But
 
 ### I digress
