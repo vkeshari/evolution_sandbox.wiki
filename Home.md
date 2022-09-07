@@ -42,7 +42,8 @@ It sure as grep cannot be done in a loosely-defined, always-at-war and ever-chan
 
 Lets assume that some all-powerful and universally-admired dynasty of rulers of a very stable kingdom was able to slowly and methodically influence their people by gently assimilating their orders into religious teachings and mythology. Lets assume that the great and learned dynasty founded by Queen Rani of the kingdom of City Nagar was on a mission to emulate their society along the lines of an ant colony or bee hive in the hopes of creating a super-society.
 
-If only she divided her population into 4 groups and built symbolic walls between them, surely those groups will adapt to their artificial niches through natural selection faster. Right? And they will eventually become much better at performing their role in society over time than the rest of the kingdoms with their free and unrestricted societies. Right?
+Queen Rani wondered <br>
+If only she divided her population into 4 groups and built symbolic walls between them, surely those groups will adapt to their artificial niches through natural selection faster. Right? And they will eventually become much better at performing their role in society over time than the rest of the kingdoms with free and unrestricted societies. Right?
 
 If you understand the science of evolution you intuitively know that the answer is
 
@@ -65,18 +66,21 @@ What was so revolutionary about Darwin's work was the insight that ALL life on E
 
 ### I digress
 
-So, Queen Rani of the eternally-stable kingdom of City Nagar and its fully-compliant people is on a quest to create a super-society. She divides society into 4 groups representing the parts of a human body. Each of these groups will play a broadly defined role in society and together they will function as a super-organism.
+So, Queen Rani of the eternally-stable kingdom of City Nagar, proud ruler of her fully-compliant people, is on a quest to create a super-society. She divides society into 4 groups representing the parts of a human body. Each of these groups will play a broadly defined role in society and together they will function as a super-organism.
 
-Lets give the benevolent Queen Rani of the totally practical kingdom of City Nagar all the benefit of the doubt and assume that she was able to pull it off. Is she right? Did she create a super-society?
+Lets give the benevolent Queen Rani of the totally practical kingdom of City Nagar all the benefit of the doubt and assume that she was able to pull it off. <br>
+Is she right? Did she create a super-society?
 
 ### Spoiler: She didn't
 
 Well, the experiment clearly didn't work. I don't see any superhumans around. <br>
 Which is a very, very long way to say that
 
-**This is only a simulation. Human life and all its complexities cannot be simulated with a simple set of numbers and rules. We are not trying to do any of that here.**
+**This is only a simulation. <br>
+Human life and all its complexities cannot be simulated with a simple set of numbers and rules. <br>
+We are not trying to do any of that here.**
 
-Our purpose is simple: Follow our childish curiosity where it takes us and find out if in her very, very naive and theoretical understanding of the world, was Queen Rani of the kingdom of City Nagar correct? And more importantly, what else can we learn about how a society (or any collection of things that evolve by passing traits) may change over time when such rules are imposed on it. All while being very conscious about all of the very obviously flawed assumptions that we will make in our simulation, .
+**Our purpose is simple:** Follow our childish curiosity where it takes us and find out if in her very, very naive and theoretical understanding of the world, was Queen Rani correct? And more importantly, what else can we learn about how a society (or any collection of things that reproduce more of their own kind by passing traits) may change over time when such rules are imposed on it. All while being very conscious about all of the very obviously flawed assumptions that we will make in our simulation. And continuously reminding ourselves not to take any of these results too seriously.
 
 There is a lot of science to be done, so without further trying-very-hard-to-show-you-that-I-am-a-good-person-and-please-dont-send-me-death-threats-on-twitter, I give you
 
