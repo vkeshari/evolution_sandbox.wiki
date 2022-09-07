@@ -81,8 +81,8 @@ Which is a very, very long way to say that
 Human life and all its complexities cannot be simulated with a simple set of numbers and rules. <br>
 We are not trying to do any of that here.**
 
-**Our purpose is simple:** Follow our childish curiosity where it takes us and find out if in her very, very naive and theoretical understanding of the world, was Queen Rani correct? And more importantly, what else can we learn about how a society (or any collection of things that reproduce more of their own kind by passing traits) may change over time when such rules are imposed on it. All while being very conscious about all of the very obviously flawed assumptions that we will make in our simulation. And continuously reminding ourselves not to take any of these results too seriously.
+**Our purpose is simple:** Follow our childish curiosity where it takes us and find out if in her very, very naive and theoretical understanding of the world, was Queen Rani's prediction correct? And more importantly, what else can we learn about how a society (or, more generally, any `population` of `individuals` with specialized labor that reproduces by passing traits to offspring) may change over time when artificial barriers are imposed on it. All while being very conscious about all of the very obviously flawed assumptions that we will make in our simple simulation. And continuously reminding ourselves not to take any of these results too seriously.
 
-There is a lot of science to be done, so without further trying-very-hard-to-show-you-that-I-am-a-good-person-and-please-dont-send-me-death-threats-on-twitter, I give you
+There is a lot of science to be done, so without further trying-very-hard-to-show-you-that-I-am-a-good-person-please-dont-send-me-death-threats-on-twitter, I give you
 
 # The Evolution Sandbox
