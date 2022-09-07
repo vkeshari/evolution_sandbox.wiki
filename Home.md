@@ -62,7 +62,7 @@ Humans have been selectively breeding horses, canines, livestock and you-name-it
 Many, many people over the ages would have independently made the natural deduction that if qualities and traits are passed from one generation to the next, then there is a small part of every single one of their ancestors in them. That they had now passed those qualities and traits to their children. And that those qualities and traits could be thought of like this non-material and eternal thing that, unlike a human body that dies, has been passing from one body to the next through their entire lineage and will continue to do so for eternity. Some may have even written a book or two about it and given it some fancy-sounding name like an _aatma_ or something cool like that.
 
 Yes, I am saying that the concept of evolution has been well understood by humans forever. <br>
-What was so revolutionary about Darwin's work was the insight that ALL life on Earth was the result of evolution and that YOU! yes, YOU! Man who has been breeding horses for life, YOU share a common ancestor with every horse. But
+What was so insightful about Darwin's work was that ALL life on Earth was the result of evolution and that YOU, Man who has been enslaving and riding horses for life, yes, YOU! YOU are distant cousins with every one of those horses. That was the revolutionary part. But
 
 ### I digress
 
