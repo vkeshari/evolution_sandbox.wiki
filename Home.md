@@ -40,7 +40,7 @@ It sure as grep cannot be done in a loosely-defined, always-at-war and ever-chan
 
 ### But for the sake of science..
 
-Lets assume that some all-powerful and universally-admired dynasty of rulers of a very stable kingdom was able to slowly and methodically influence their people by gently assimilating their orders into religious teachings and mythology. Lets assume that the great and learned dynasty founded by Queen Rani of the kingdom of City Nagar was on a mission to emulate their society along the lines of an ant colony or bee hive in the hopes of creating a super-society.
+Lets assume that some all-powerful and universally-admired dynasty of rulers of a very stable kingdom was able to slowly and methodically influence multiple generations of their people by gently assimilating their orders into religious teachings and mythology. Lets assume that the great and learned dynasty founded by Queen Rani of the kingdom of City Nagar was on a mission to emulate their society along the lines of an ant colony or bee hive in the hopes of creating a super-society.
 
 Queen Rani wondered <br>
 If only she divided her population into 4 groups and built symbolic walls between them, surely those groups will adapt to their artificial niches through natural selection faster. Right? And they will eventually become much better at performing their role in society over time than the rest of the kingdoms with free and unrestricted societies. Right?
