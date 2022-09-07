@@ -1,5 +1,5 @@
 # The Evolution Sandbox and Constrained Evolution
-a.k.a. The Ridiculous and Unnecessary efficiency of the Indian Caste System
+a.k.a. The Ridiculous and Unnecessary efficiency of an irrefutably flawed simulation of the Indian Caste System
 
 # PLEASE READ THIS : Introduction
 
