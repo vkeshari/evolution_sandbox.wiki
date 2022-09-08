@@ -72,16 +72,16 @@ That was the revolutionary part. But
 So, Queen Rani of the eternally-stable kingdom of City Nagar, proud ruler of her fully-compliant people, is on a quest to create a super-society. She divides society into 4 groups representing the parts of a human body. Each of these groups will play a broadly defined role in society and together they will function as a super-organism.
 
 Lets give the benevolent Queen Rani of the totally practical kingdom of City Nagar all the benefit of the doubt and assume that she was able to pull it off. <br>
-Is she right? Did she create a super-society?
+Was she right? Did she create a super-society?
 
 ### Spoiler: She didn't
 
-Well, the experiment clearly didn't work. I don't see any superhumans around. <br>
+The experiment clearly didn't work. Where are all the superhumans? <br>
 Which is a very, very long way to say that
 
-**This is only a simulation. <br>
-Human life and all its complexities cannot be simulated with a simple set of numbers and rules. <br>
-We are not trying to do any of that here.**
+** Human life and all its complexities cannot be simulated with a simple set of numbers and rules. <br>
+We are not trying to draw any real-world conclusions here. <br>
+This is only a simulation.**
 
 **Our purpose is simple:** Follow our childish curiosity where it takes us and find out if in her very, very naive and theoretical understanding of the world, did Queen Rani make the correct prediction? And more importantly, what else can we learn about how a society (or, more generally, any `population` of `individuals` with specialized labor that reproduces by passing traits to offspring) may change over time when artificial barriers are imposed on it. All while being very conscious about all of the very obviously flawed assumptions that we will make in our simple simulation. And continuously reminding ourselves not to take any of these results too seriously.
 
