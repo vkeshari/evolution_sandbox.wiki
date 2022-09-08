@@ -135,14 +135,14 @@ During Reproduction:
 
 > Note that because only `N` new individuals are needed in a new `Generation` and they are picked randomly, some `Individual`s in the current generation may not be picked for reproduction at all, especially if they have low `Fitness`. Their traits and characteristics will simply cease to exist, and we press `F` to pay our respects.
 
-> Both `Crossover` and `Mutation` are real-world processes that happen during sexual reproduction. The processes described above are very simplified versions of the actual way babies are made.
+> Both `Crossover` and `Mutation` are real-world processes that happen during sexual reproduction. What's described above is a very simplified version of the actual way babies are made.
 
 When Reproduction finishes:
 * All `N` existing `Individual`s in the `Population` die.
 * All `N` newly created `Individual`s become members of the `Population`.
-* We call each set of `N` `Individual`s that are alive together at a time a `Generation`.
+* We call each set of `N` `Individual`s that are alive together a `Generation`.
 
-> It is important to understand that picking `Individual`s for reproduction based on their `Fitness`, and `Crossover` and `Mutation` between them to create a new `Generation` are all independent random process.
+> It is important to understand that picking `Individual`s for reproduction based on their `Fitness`, and `Crossover` and `Mutation` between them to create a new `Generation` are all independent random processes.
 > * `Individual`s are chosen at random. It is even possible for the `Individual` with the lowest `Fitness` to be picked for reproduction all `N` times (but it is extremely unlikely).
 > * The new `Genome` created from `Crossover` between two `Genome`s is a value chosen between its parents' values at random each time. Any value can be picked, often the same one as one of the parents. A new value, randomly picked, and with random chance, can replace this `Genome` through `Mutation`.
 > 
