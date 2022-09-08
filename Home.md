@@ -83,7 +83,7 @@ Which is a very, very long way to say that
 Human life and all its complexities cannot be simulated with a simple set of numbers and rules. <br>
 We are not trying to do any of that here.**
 
-**Our purpose is simple:** Follow our childish curiosity where it takes us and find out if in her very, very naive and theoretical understanding of the world, was Queen Rani's prediction correct? And more importantly, what else can we learn about how a society (or, more generally, any `population` of `individuals` with specialized labor that reproduces by passing traits to offspring) may change over time when artificial barriers are imposed on it. All while being very conscious about all of the very obviously flawed assumptions that we will make in our simple simulation. And continuously reminding ourselves not to take any of these results too seriously.
+**Our purpose is simple:** Follow our childish curiosity where it takes us and find out if in her very, very naive and theoretical understanding of the world, did Queen Rani make the correct prediction? And more importantly, what else can we learn about how a society (or, more generally, any `population` of `individuals` with specialized labor that reproduces by passing traits to offspring) may change over time when artificial barriers are imposed on it. All while being very conscious about all of the very obviously flawed assumptions that we will make in our simple simulation. And continuously reminding ourselves not to take any of these results too seriously.
 
 There is a lot of science to be done, so without further trying-very-hard-to-show-you-that-I-am-a-good-person-please-dont-send-me-death-threats-on-twitter, I give you
 
@@ -98,7 +98,7 @@ Everyone lives in the `World` and everything happens in the `World`.
 * There is one `Assignment`(or task that an `Individual` can do).
 * Each `Individual` is represented by a `Genome`, a real-valued number between `0` and `1`.
   * This number represents the `Fitness` (or productivity) of this `Individual` at doing the `Assignment`.
-* The `Population` contains the entire set of `N` `Individual`s in the population, each represented by their own `Genome`.
+* The `Population` contains the entire set of `N` `Individual`s, each represented by its own `Genome`.
 
 > If an `Individual` represents a person in the sandbox, its `Genome` represents that person's genetic code, or DNA, that describes the person's traits and characteristics. These are the traits and characteristics they will pass to their offspring.
 > 
@@ -107,7 +107,7 @@ Everyone lives in the `World` and everything happens in the `World`.
 > And  let's remind ourselves, once again, that this is only a simulation.<br>
 > In our simulation, one number and that number alone represents an `Individual`'s `Fitness` at the `Assignment`.
 
-Each `Individual` does the following during its lifetime:
+Each `Individual` does the following during its lifetime (in order):
 
 1. Work
     1. Works on the `Assignment`,
