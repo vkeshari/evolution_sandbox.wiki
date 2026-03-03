@@ -16,8 +16,9 @@ In Agentic AI, the goal is to develop models capable of executing interdependent
 Travel planning is a high-dimensional constraint problem. There is no one-size-fits-all solution because "work" is defined by unique personas:
 
 * **The Backpacker:** Prefers public transit and outdoor activities.
-* **The Academic:** Focuses on museums and historical significance.
+* **The Academic:** Focuses on museums and places of historical significance.
 * **The Family:** Requires convenience and child-friendly curation.
+* **The Retiree:** Prioritizes comfort and service.
 
 Because individual/group preferences and global circumstances (visas, exchange rates) evolve, agents cannot be static; they must evolve to meet unpredicted situational demands.
 
@@ -30,7 +31,7 @@ Certain scenarios require autonomy that outlasts human civilizations or lifespan
 
 ### 3. Specialization in Biology (Animal Breeding)
 
-Before the industrial revolution, horse breeding was the primary engine of specialization—producing distinct lineages for commuting, hauling, or battle. Today, we see this in working dogs (K9 units, service dogs, therapy dogs). The "demand" for these traits often shifts faster than natural selection, yet slower than digital iteration.
+Before the industrial revolution, horse breeding was the primary engine of specialization. Stables produced distinct lineages for travel, hauling, or battle. Today, we see this in working dogs (K9 units, service dogs, therapy dogs). The "demand" for these traits often shifts faster than natural selection, yet slower than digital iteration.
 
 ---
 
