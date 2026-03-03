@@ -13,14 +13,14 @@ In Agentic AI, the goal is to develop models capable of executing interdependent
 
 **Example: Travel Planning**
 
-Travel planning is a high-dimensional constraint problem. There is no one-size-fits-all solution because "work" is defined by unique personas:
+Travel planning is a high-dimensional constraint problem, which generic AI chatbots usually struggle with. There is no one-size-fits-all solution because "work" is defined by unique personas:
 
 * **The Backpacker:** Prefers public transit and outdoor activities.
 * **The Academic:** Focuses on museums and places of historical significance.
 * **The Family:** Requires convenience and child-friendly curation.
 * **The Retiree:** Prioritizes comfort and service.
 
-Because individual/group preferences and global circumstances (visas, exchange rates) evolve, agents cannot be static; they must evolve to meet unpredicted situational demands.
+Because individual/group preferences and global circumstances (visas, exchange rates) evolve, it is not enough for agents to merely adapt or specialize. They must keep evolving to meet unpredicted situational demands and changing travel patterns or needs of markets.
 
 ### 2. Long-term Autonomous Maintenance
 
