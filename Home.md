@@ -20,7 +20,7 @@ Travel planning is a high-dimensional constraint problem, which generic AI chatb
 * **The Family:** Requires convenience and child-friendly curation.
 * **The Retiree:** Prioritizes comfort and service.
 
-Because individual/group preferences and global circumstances (visas, exchange rates) evolve, it is not enough for agents to merely adapt or specialize. They must keep evolving to meet unpredicted situational demands and changing travel patterns or needs of markets.
+Because individual/group preferences and global circumstances (visas, exchange rates) change over time, it is not enough for agents to merely adapt or specialize. They must keep evolving to meet unpredicted situational demands and changing patterns or needs of travel markets.
 
 ### 2. Long-term Autonomous Maintenance
 
