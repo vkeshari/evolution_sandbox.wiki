@@ -1,1 +1,41 @@
-Wiki
+
+# The Evolution Sandbox
+
+The Evolution Sandbox is a framework for experimenting with long-term fitness optimization in populations featuring **specialization of labor**. It explores how genetic algorithms can reliably train highly-skilled "specialists" in environments where the nature and distribution of tasks vary over time.
+
+---
+
+## Problem Statement
+
+### 1. Agentic AI
+In Agentic AI, the goal is to develop models capable of executing interdependent actions on behalf of a user without step-by-step guidance. Agents must be self-directed and capable of performing tasks to a specific standard of satisfaction.
+
+**Example: Travel Planning**
+Travel planning is a high-dimensional constraint problem. There is no one-size-fits-all solution because "work" is defined by unique personas:
+* **The Backpacker:** Prefers public transit and outdoor activities.
+* **The Academic:** Focuses on museums and historical significance.
+* **The Family:** Requires convenience and child-friendly curation.
+
+Because preferences and global circumstances (visas, exchange rates) evolve, agents cannot be static; they must evolve to meet unpredicted situational demands.
+
+### 2. Long-term Autonomous Maintenance
+Certain scenarios require autonomy that outlasts human civilizations or lifespans:
+
+* **Nuclear Waste Guardianship:** Nuclear waste storage facilities like Onkalo in Finland must remain secure for tens of thousands of years. As human languages and records fail, we may need autonomous robots to monitor and maintain these sites.
+* **Interstellar Exploration:** Voyages to other stars can take centuries. A self-sustaining robotic colony must be able to recycle parts and "evolve" new specialized roles to handle unforeseen deep-space scenarios.
+
+### 3. Specialization in Biology (Animal Breeding)
+Before the industrial revolution, horse breeding was the primary engine of specialization—producing distinct lineages for commuting, hauling, or battle. Today, we see this in working dogs (K9 units vs. therapy dogs). The "demand" for these traits shifts faster than natural selection, yet slower than digital iteration.
+
+---
+
+## A Common Pattern
+
+These disparate fields share a common architecture:
+1.  **Populations** consisting of individuals.
+2.  **Specialization of labor** (distinct niches).
+3.  **Dynamic Demand** for known and unknown task types.
+4.  **Sustained Adaptation** required over extreme timescales.
+
+### The Role of Genetic Algorithms
+Genetic algorithms (GAs) replicate natural selection to solve these problems. While GAs are typically used to find a single "optimal" solution, **The Evolution Sandbox** focuses on strategies for maintaining a diverse, specialized population that can pivot as the environment shifts.
