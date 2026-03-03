@@ -33,9 +33,7 @@ Certain scenarios require autonomy that outlasts human civilizations or lifespan
 
 Before the industrial revolution, horse breeding was the primary engine of specialization. Stables produced distinct lineages for travel, hauling, or battle. Today, we see this in working dogs (K9 units, service dogs, therapy dogs). The "demand" for these traits often shifts faster than natural selection, yet slower than digital iteration.
 
----
-
-## A Common Pattern
+### A Common Pattern
 
 These disparate fields share a common architecture:
 
@@ -50,13 +48,13 @@ Genetic algorithms (GAs) replicate natural selection to solve these problems. Wh
 
 ---
 
-## Genetic Algorithms (GAs)
+## Introduction to Genetic Algorithms (GAs)
 
 Genetic Algorithms, in general, have the following common steps and properties which might be different between various experimental setups.
 
 ### Genotypes
 
-GAs require individuals in a population to be defined as **Genotypes**, which resembles a sequence of genes in organisms. These are usually represented as a list of numbers between 0 and 1 that each define the "level of activation" of the respective gene in that individual's genome.
+GAs require an individual in a population to be defined as a **Genotype**, which resembles a sequence of genes in organisms. These are usually represented as a list of numbers between 0 and 1 that each define the "level of activation" of the respective gene in that individual's genome.
 
 ### Phenotypes
 
@@ -90,21 +88,21 @@ Certain high-performance individuals from one generation must be selected to pop
 
 In GAs, like in nature, individuals in a population pass their traits to the next generation by creating new individuals through **Reproduction**. They then "die" and are replaced by the next generation. This mimics the natural world, but unlike the natural world the entire generation is replaced by the next one all at once in GAs. This makes it simpler to track changes in fitness over time.
 
-Note that in some GA setups, it is also possible for certain high-fitness individuals are kept "alive" in the next generation as survivors.
+Note that in some GA setups, it is also possible for certain high-fitness individuals to be kept "alive" in the next generation as survivors.
 
 ### Crossover and Mutation
 
 Reproduction has two aspects to it.
 
-During **Crossover**, individuals selected for reproduction produce an offspring whose genome contains the same number of genes as its parents, and each gene of the offspring is a combination of the respective gene in the parents. In nature, one out of the two parents' genes is selected and passed on to the offspring for each gene in the species' genome. In GAs, individuals can crossover with others or with themselves, and the resulting genes (values) can be a selected value from one of the parents, or a formulaic combination of the respective genes of the parents.
+During **Crossover**, pairs of individuals selected for reproduction produce an offspring whose genome contains the same number of genes as its parents, and each gene of the offspring is a combination of the respective gene in the parents. In nature, one out of the two parents' genes is selected and passed on to the offspring for each gene in the species' genome. In GAs, individuals can crossover with others or with themselves, and each of the resulting genes (values) can be a selected value from one of the parents, or a formulaic combination of the respective values of the parents.
 
-In addition, **Mutation** is a change to one or more genes of the offsrping that happens completely at random during reproduction. In nature, this can be a random change to the gene's chemical structure. In GAs, a gene's value can be randomly nudged during mutation or completely replaced by a random value between 0 and 1.
+In addition, **Mutation** is a change to one or more genes of the offsrping that happens completely at random during reproduction. In nature, this can be a random change to the gene's chemical structure. In GAs, a gene's value can be randomly nudged during mutation or completely replaced by a new random value between 0 and 1.
 
 ### Iterations
 
 In GAs, the following constitute the passing of one generation and the creation of the next generation:
 
-* Assignment of tasks to the individuals based on their measured or estimated fitness,
+* Assignment of tasks to the individuals based on their measured or estimated fitness scores,
 * Evaluation of individuals in the current generation on their assigned tasks,
 * Selection of the most "fit" individuals from among the population,
 * Reproduction by those individuals through Crossover and Mutation to create a new generation,
