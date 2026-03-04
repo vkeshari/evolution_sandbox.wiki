@@ -239,16 +239,42 @@ The creation of a new generation marks the end of the previous iteration and the
 
 ### Putting it all together
 
-Below is a typical population with `N = 40` individuals and `T = 4` tasks.
+Below is a typical population with `N = 40` individuals and `T = 4` tasks, allowing `10` individuals to be assigned to each task.
 
-(insert image here)
+<details><summary> About this Figure </summary><br>
 
-(describe the image and gene values)
+  * On the horizontal axis are individuals. There is one column for each individual in the population.
+  * On the vertical axis are genes (or tasks corresponding to each gene). There is one row for each gene / task.
 
-Assuming task priorites go from top to bottom, here are the assignments for each individual in the population in this generation, as well as the individual task fitness' and overall population fitness.
+  > * Tasks are ordered by priority on the vertical axis, i.e., `p(1) > p(2) > p(3) > p(4)`
+  > * Each individual `i` is represented by a vertical slice of 4 genes with each value corresponding to `v(i, g)` or `f(i, t)`.
+  > * The scale on the right shows the color assigned to the gene values. Brighter colors represent higher activation for the gene (or higher fitness for the corresponding task) closer to `1`. Dimmer colors represent lower values closer to `0`.
+  > * The task assigned to each individual (`a(i)`) is shown as a red bounding box around the individual's respective gene for that task.
+</details>
 
-(insert images here)
+<details><summary> View Figure </summary><br>
+  <img src="images/population/intro/NO_RESTRICTIONS_False_False_p40_a4_g4_i0.png" width = "100%">
+</details>
 
-(describe assignments and fitness calculations).
+#### Observations
+
+* The overall population fitness is `0.75`.
+* The task with highest priority (`t = 1`) has the most competent individuals greedily assigned to it.
+* Individual `i = 18` is assigned task `t = 1` (`a(18) = 1`) even though its strongest gene is for `t = 2`. This shows how priority-based greedy assignment works.
+* Similarly, individual `i = 33` is assigned task `t = 1` (`a(33) = 1`), even though their strongest task is the lowest priority task `t = 4`.
+
+Note that individuals like `i = 18` and `i = 33` above who do not get assigned their strongest task will be evaluated for selection based on their fitness scores on the task they were actually assigned (`t = 1`), or `v(18, 1)` and `v(33, 1)` respectively.
+
+### Why Greedy Assignment based on Priorities?
+
+It may seem like a suboptimal choice to use greedy assignment for tasks based on priorities, but it is the most accurate representation of real-world scenarios.
+
+* In the world of **Animal Breeding**: Different "jobs" for horses, dogs, etc. fetch different prices for the breeders. For example, racing horses will always fetch the highest prices and it is in the best interst of the stables to assign the best possible horses for that role to stay competitive.
+* In the world of **Autonomous Robots**: Tasks that involve survival will always be higher priority:
+  ** In the case of nuclear waste management, fixing fuel leaks or fighting fires.
+  ** In the case of interstellar travel, fixing hull breaches or damaged radiation shielding.
+* In the world of **Agentic AI**, recent retirees are the largest, highest spending and most picky group of travelers, whereas college-age backpackers are the lowest spending and least picky. A travel platform would prioritize the satisfaction of the former group vs the latter.
+
+While we will briefly experiment with other assignment strategies later, greedy priority-based assignment works best for the purpose of our simulation.
 
 ---
