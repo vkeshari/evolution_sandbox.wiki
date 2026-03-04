@@ -269,11 +269,11 @@ Note that individuals like `i = 18` and `i = 33` above who do not get assigned t
 
 It may seem like a suboptimal choice to use greedy assignment for tasks based on priorities, but it is the most accurate representation of real-world scenarios.
 
-* In the world of **Animal Breeding**: Different "jobs" for horses, dogs, etc. fetch different prices for the breeders. For example, racing horses will always fetch the highest prices and it is in the best interst of the stables to assign the best possible horses for that role to stay competitive.
-* In the world of **Autonomous Robots**: Tasks that involve survival will always be higher priority:
-  ** In the case of nuclear waste management, fixing fuel leaks or fighting fires.
-  ** In the case of interstellar travel, fixing hull breaches or damaged radiation shielding.
-* In the world of **Agentic AI**, recent retirees are the largest, highest spending and most picky group of travelers, whereas college-age backpackers are the lowest spending and least picky. A travel platform would prioritize the satisfaction of the former group vs the latter.
+* **Animal Breeding**: Different "jobs" for horses, dogs, etc. fetch different prices for the breeders. For example, racing horses will always fetch the highest prices and it is in the best interst of the stables to assign the best possible horses for that role to stay competitive.
+* **Autonomous Robots**: Tasks that involve survival will always be higher priority:
+  * In the case of nuclear waste management, fixing fuel leaks or fighting fires.
+  * In the case of interstellar travel, fixing hull breaches or damaged radiation shielding.
+* **Agentic AI**, recent retirees are the largest, highest spending and most picky group of travelers, whereas college-age backpackers are the lowest spending and least picky. A travel platform would prioritize the satisfaction of the former group vs the latter to maximize profit.
 
 While we will briefly experiment with other assignment strategies later, greedy priority-based assignment works best for the purpose of our simulation.
 
