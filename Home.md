@@ -147,9 +147,9 @@ The underlying genetic algorithm in the Evolution Sandbox is setup with the foll
 
 #### Population Parameters
 
-* Population Size: `N`, with individuals (`i`) numbered `0` to `N - 1`.
-* Genome Size: `G`, with genes (`g`) numbered `0` to `G - 1`.
-* No. of tasks: `T`, with tasks (`t`) numbered `0` to `T - 1`.
+* Population Size: `N`, with individuals (`i`) numbered `1` to `N`.
+* Genome Size: `G`, with genes (`g`) numbered `1` to `G`.
+* No. of tasks: `T`, with tasks (`t`) numbered `1` to `T`.
 
 Additionally, we represent:
 * `v(i, g)` as the value of gene `g` for individual `i`, between `0` and `1`.
@@ -192,7 +192,7 @@ As a result of this simplification, the genotype of an individual directly trans
 
 Tasks have priorities.
 
-The priority of each task `t` is represented as: `p(t)`, which is between `0` and `T - 1`.
+The priority of each task `t` is represented as: `p(t)`, which is between `1` and `T`.
 
 Tasks are filled greedily and in order of priority by the best available individuals for each task.
 
@@ -219,6 +219,7 @@ The chance of selection is based on a beta function with parameters: `Beta(1, B)
 Once individual pairs have been selected, each of the `N` pairs produces one individual for the next generation.
 
 **Crossover**
+
 During crossover, each value for each gene for the new individual `v(i, g)` is calculated from the respective values of the same genes in it's parents: `v(i1, g)` and `v(i2, g)`.
 
 The value `v(1, g)` is picked from all values between `v(i1, g)` and `v(i2, g)` with probability defined by a beta function with parameters: `Beta(B, B)`.
@@ -226,6 +227,7 @@ The value `v(1, g)` is picked from all values between `v(i1, g)` and `v(i2, g)` 
 This gives a high chance for the new value to be the same as one of the parents' values while also allowing for "nudge" style mutations that shift the value slightly towards the other parent. This also slightly compensates for the Simplification of Individual Performance we made earlier by simulating some of the complexity of genotype to phenotype to fitness score mappings.
 
 **Mutation**
+
 Finally, with probability `M`, each gene value, after it is picked from crossover, can be replaced by a completely random number between `0` an `1`.
 
 #### Iterations
@@ -233,11 +235,11 @@ Finally, with probability `M`, each gene value, after it is picked from crossove
 The creation of a new generation marks the end of the previous iteration and the beginning of the next iteration. At the end of each iteration, we record:
 
 * **Population fitness:** The average fitness across all individuals in the population.
-* **Task fitness**: For each task `t`, the average fitness for all individuals that were assigned task `t`.
+* **Task fitness:** For each task `t`, the average fitness for all individuals that were assigned task `t`.
 
 ### Putting it all together
 
-Below is a typical population with `N = 100` individuals and `T = 10` tasks.
+Below is a typical population with `N = 40` individuals and `T = 4` tasks.
 
 (insert image here)
 
