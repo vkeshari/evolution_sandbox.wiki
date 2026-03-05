@@ -385,3 +385,77 @@ It can be inferred from these results that the evolution strategy `ALL_RESTRICTI
 ---
 
 # Long-Term Comparison of Evolution Strategies
+
+In the above experiments, population size, number of tasks and number of iterations were all kept small to visually demostrate differences in evolution strategies. Now, these evolution strategies can be compared on larger populations, more tasks and for many more iterations.
+
+In this section, we will use the following parameters in each simulation:
+ 
+**Population Parameters:**
+
+> * `N = 200`
+> * `T = 10`
+
+**Evolution Parameters:**
+
+> `ASSIGNMENT_STRATEGY = ASSIGNMENT_PRIORITY`
+> Number of iterations: `1000`
+> Number of iterations shown: `500`
+
+**Aggregation Parameters**
+
+> Number of simulation runs = `100`
+> `FITNESS_AGGREGATION_TYPE = AVERAGE`
+> `TIME_AGGREGATION_TYPE = MEDIAN`
+
+## Fitness Optimization Representation
+
+Below is the result of running evolution `100` times for `1000` iterations on a population with `N = 200` individuals and `T = 10` tasks, with `20` individuals assigned to each task. All four evolution strategies are shown together for comparison of population fitness over time.
+
+> It is recommended to familiarize yourself with this represenation as we will see it frequently in the following sections.
+
+<details><summary> About this Figure </summary><br>
+
+  * The simulation is run `100` times and the results shown here are aggregated over those runs.
+
+  * On the horizontal axis are iterations.
+    * While only `500` iterations are shown for ease of visualization, the simulation is run for a total of `1000` iterations.
+  
+  * The vertical axis is split into two graphs.
+    * The upper graph shows overall population fitness (`F`) after each iteration.
+      * **Aggregation:** The `F` values after each iteration are averaged over `100` simulation runs.
+    * The lower graph shows the number of iterations it takes for each evolution strategy to first reach overall population fitness values `F = 0.80`, `F = 0.90` and `F = 0.95`.
+      * **Aggregation:** The number of iterations is the median value among `100` simulation runs.
+
+  > * The "key" `EvolutionStrategy` indicates that the four lines in the upper graph and four bars in the lower graph are for different evolution strategies, as shown in the legend.
+  > * Parameters **Random Assignment Priorities** and **Random Assignment Sizes** will be introduced in the coming sections.
+
+</details>
+
+<details><summary> View Figure </summary><br>
+  <img src="images/fitness/randomness/NOFIT_BYSTRATEGY_VAR_False_False_p200_a10_g10_i1000_r100.png" width = "100%">
+</details>
+
+### Observations
+
+As seen earlier:
+* `NO_RESTRICTIONS` produces the worst results, reaching a high of `F = ~0.70` and continuing to decline from there.
+* `ALL_RESTRICTIONS` produces much better results, with `F = 0.97` after `1000` iterations.
+  * It takes `9` iterations to reach `F = 0.90` and `113` iterations to reach `F = 0.95`.
+* `CROSSOVER_BY_GROUP_ONLY` optimizes slower than `ALL_RESTRICTIONS`, but reaches a higher `F = 0.98` after `1000` iterations.
+  * It takes `48` iterations to reach `F = 0.90` and `165` iterations to reach `F = 0.95`.
+* `CROSSOVER_BY_ASSIGNMENT_ONLY` produces the best results:
+  * It optimizes the fastest among all strategies, reaching `F = 0.95` in only `3` iterations.
+  * After `1000` iterations, it reaches `F = 0.98`, the highest value among all four strategies.
+
+## Task Randomization
+
+So far, only the scenario where tasks have equal sizes and consistent priorities throughout the simulation has been explored.
+
+> In the above example, each task has a constant `20` spots available to fill and its priority remains the same as at the beginning of the simulation.
+
+Now, the affect of task randomization can be evaluated.
+
+There are two types of randomization:
+
+* **Random Priorities:**
+* **Random Sizes:** 
