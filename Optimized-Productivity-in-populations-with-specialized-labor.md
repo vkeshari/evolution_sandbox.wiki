@@ -39,8 +39,8 @@ In the case of a single task, assignment is trivial: All individuals are assigne
 
 Below is the result of evolution with the following population parameters:
 
-> `N = 40`
-> `T = 1`
+> * `N = 40`
+> * `T = 1`
 
 <details><summary> Single-task Evolution </summary><br>
 
