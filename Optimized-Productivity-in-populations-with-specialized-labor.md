@@ -445,7 +445,7 @@ As seen earlier:
   * It takes `48` iterations to reach `F = 0.90` and `165` iterations to reach `F = 0.95`.
 * `CROSSOVER_BY_ASSIGNMENT_ONLY` produces the best results:
   * It optimizes the fastest among all strategies, reaching `F = 0.95` in only `3` iterations.
-  * After `1000` iterations, it reaches `F = 0.98`, the highest value among all four strategies.
+  * After `1000` iterations, it reaches `F = 0.99`, the highest value among all four strategies.
 
 ## Task Randomization
 
@@ -453,7 +453,7 @@ So far, tasks have had equal sizes and consistent priorities throughout the simu
 
 > In the above example, each task has a constant `20` spots available to fill and its priority remains the same throughout the simulation.
 
-Now, the affect of task randomization can be evaluated.
+Now, the effect of task randomization can be evaluated.
 
 There are two types of task randomization:
 
