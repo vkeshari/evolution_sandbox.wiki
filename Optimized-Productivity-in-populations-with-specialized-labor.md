@@ -196,7 +196,7 @@ For consistency, the same population parameters are used in this section as befo
 > * `N = 40`
 > * `T = 4`
 
-** Evolution Parameters:**
+**Evolution Parameters:**
 
 > `ASSIGNMENT_STRATEGY = ASSIGNMENT_PRIORITY`
 
@@ -242,13 +242,13 @@ Groups are numbered `1` to `T - 1`.
 Individuals whose group `r(i)` is `r(i) = t`:
 
 * Can only be assigned to the corresponding task `t`
-* Can only reproduce with other individuals with `r(i') = t`
+* Can only reproduce with other individuals `i'` with group assignment `r(i') = t`
 
 > `EVOLUTION_STRATEGY = ALL_RESTRICTIONS`
 
 In this way, individuals in group `r` can optimize their fitness for the specific task `r` in isolation.
 
-> This is how natural evolution works, e.g., in the widely studied case of finches on the Galapagos Islands. The natural division of individuals into groups lets them optimize for survival their individual niches.
+> This is how natural evolution works, e.g., in the widely studied case of finches on the Galapagos Islands. The natural division of individuals into groups lets them optimize for survival in their respective niches.
 >
 > Similarly, in animal breeding, individuals are split into groups so that each group can optimize for their assigned tasks. This is what eventually leads to the emergence of "breeds" of dogs or horses.
 
@@ -270,7 +270,7 @@ In this way, individuals in group `r` can optimize their fitness for the specifi
 ### Observations
 
 * Here, groups are ordered left-to-right by the task each group's individuals are restricted to, i.e., if `r(i) = t`, then `a(i) = t`
-* This essentially creates four independent single-task evolution niches.
+  * This essentially creates four independent single-task evolution niches.
 * As expected, the overall Population Fitness increases over time:
   * `F(0) = 0.45`
   * `F(10) = 0.92`
@@ -299,8 +299,10 @@ Let us now look at results with these new evolution strategies.
 
 ## Crossover by Group Only
 
+**Population Restrictions**
+
 * No restriction is placed on assignment, i.e. any individual can be assigned any task, but
-* An individual can only reproduce with other individuals within its group.
+* An individual with group assignment `r(i) = t` can only reproduce with other individuals `i'` with group assignment `r(i') = t`.
 
 > `EVOLUTION_STRATEGY = CROSSOVER_BY_GROUP_ONLY`
 
@@ -330,16 +332,18 @@ Let us now look at results with these new evolution strategies.
 
 * It can also be seen that individuals in each group have implicitly developed a specialization in one of the tasks.
 
-> **This result is shocking**.
+> **This is a shocking result.**.
 >
-> Not only has reducing restrictions on the population produced better (albeit slower) results, the groups have developed similar taskspecializations as if both restrictions were enforced.
+> Not only has reducing restrictions on the population produced better (albeit slower) results, the groups have developed similar task specializations as if both restrictions were enforced.
 
 > Given the above result, it would be reasonable to expect that the other strategy with reduced restrictions would produce worse results than both `ALL_RESTRICTIONS` and `CROSSOVER_BY_GROUP_ONLY`, so that a combination of the two less-restrictive strategies produces the observed "middle" results in `ALL_RESTRICTIONS`.
 
 ## Crossover by Assignment Only
 
+**Population Restrictions**
+
 * No restriction is placed on assignment, i.e. any individual can be assigned any task, but
-* An individual can only reproduce with other individuals with the same task assignment.
+* An individual with task assignment `a(i) = t` can only reproduce with other individuals `i'` with the task assignment `a(i') = t`.
   * In practice, groups of individuals are dynamically created based on their assignments in each generation and reproduction is then restricted to within those groups as above.
 
 > `EVOLUTION_STRATEGY = CROSSOVER_BY_ASSIGNMENT_ONLY`
@@ -359,12 +363,14 @@ Let us now look at results with these new evolution strategies.
     </details>
 </details>
 
+### Observations
+
 * Once again, the overall Population Fitness shows better results compared to strategy `ALL_RESTRICTIONS`:
   * `F(0) = 0.70`
   * `F(10) = 0.91`
   * `F(100) = 0.95`
   * The overall Population Fitness plateaus at around `F(100+) = 0.97`.
-* Note that the groups shown in these graphs are created dynamically in each generation based on individuals' assignments.
+* Note that the groups shown in these graphs are created dynamically in each generation based on individuals' assignments. They disappear when the population is replaced by the next generation.
 
 > **This is another shocking result.**
 >
@@ -372,7 +378,7 @@ Let us now look at results with these new evolution strategies.
 
 ## Inference
 
-It can be inferred from these results that the evolution strategy `ALL_RESTRICTIONS` is not only overly-restrictive, it is also suboptimal compared to the two less-restrictive strategies we have evaluated above.
+It can be inferred from these results that the evolution strategy `ALL_RESTRICTIONS` is not only overly-restrictive, it is also suboptimal compared to both of the less-restrictive strategies we have evaluated above.
 
 **In other words, creation of artificial niches is not an optimal soultion to the multi-task fitness optimization problem.**
 
