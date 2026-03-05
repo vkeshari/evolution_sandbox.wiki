@@ -35,7 +35,7 @@ The measured or estimated performance of an individual on each task (based on it
 
 Certain high-performance individuals from one generation must be selected to populate the next generation. In nature, selection occurs by individuals' capability of survival and in large part by chance. In GAs, **Selection** is simply based on the individual's Fitness Score on the task(s) it was assigned in its lifetime.
 
-> [!NOTE]
+> [!IMPORTANT]
 >
 > A common misconception is that natural selection is solely about the **survival of the "fittest"** or the "strongest" individual(s) "winning" and passing on their genes. In both nature and in GAs, this is not true. Natural selection is instead the **survival of the "good enough"**.
 > 
@@ -92,7 +92,7 @@ The following are non-goals:
 
 It is therefore a higher-level optimization framework than what genetic algorithm libraries usually provide.
 
-> [!NOTE]
+> [!TIP]
 >
 > The Evolution Sandbox Library does make all the configuration required for the above non-goal optimizations available to you in a single easy-to-read configuration file. However, the evaluation, visualization and optimization tools in this library are only designed for comparing higher-level strategies given a fixed set of rules for the underlying genetic algorithm.
 >
@@ -153,7 +153,7 @@ The priority of each task `t` is represented as: `p(t)`, which is between `1` an
 
 Tasks are filled greedily and in order of priority by the best available individuals for each task.
 
-Note that this means that only the task with the highest priority is guaranteed to get the most qualified individuals assigned to it. An individual who might have the highest fitness for task priority 2 might be assigned to task priority 1 if it is among the individuals with the highest fitness for task priority 1.
+> This implies that only the task with the highest priority is guaranteed to get the most qualified individuals assigned to it. An individual who might have the highest fitness for task priority 2 might be assigned to task priority 1 if it is among the individuals with the highest fitness for task priority 1.
 
 The lowest priority task always gets the leftover individuals assigned to it after all other `T - 1` tasks have been assigned.
 
@@ -179,7 +179,7 @@ Once individual pairs have been selected, each of the `N` pairs produces one ind
 
 During crossover, each value for each gene for the new individual `v(i, g)` is picked from all values between the respective values of the same genes in its parents (`v(p1, g)` and `v(p2, g)`), with probability defined by a PDF with parameters: `beta(B, B)`.
 
-This gives a high chance for the new value to be the same as one of the parents' values while also allowing for "nudge" style mutations that shift the value slightly towards the other parent. This also slightly compensates for the Simplification of Individual Performance we made earlier by simulating some of the complexity of genotype to phenotype to fitness score mappings.
+> This gives a high chance for the new value to be the same as one of the parents' values while also allowing for "nudge" style mutations that shift the value slightly towards the other parent. This also slightly compensates for the Simplification of Individual Performance we made earlier by simulating some of the complexity of genotype to phenotype to fitness score mappings.
 
 #### Mutation
 
