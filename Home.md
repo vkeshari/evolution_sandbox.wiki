@@ -212,7 +212,7 @@ Selection occurs based on fitness score of individuals on their assigned tasks.
 
 Individuals are sorted by their fitness scores, and then `N` pairs of individuals are picked from this sorted list to create the next generation.
 
-The chance of selection is based on a PDF with parameters: `Beta(1, B)`, giving individuals with higher fitness scores a higher chance of selection.
+The chance of selection is based on a PDF with parameters: `beta(1, B)`, giving individuals with higher fitness scores a higher chance of selection.
 
 #### Reproduction
 
@@ -220,7 +220,7 @@ Once individual pairs have been selected, each of the `N` pairs produces one ind
 
 **Crossover**
 
-During crossover, each value for each gene for the new individual `v(i, g)` is picked from all values between the respective values of the same genes in it's parents (`v(p1, g)` and `v(p2, g)`), with probability defined by a PDF with parameters: `Beta(B, B)`.
+During crossover, each value for each gene for the new individual `v(i, g)` is picked from all values between the respective values of the same genes in it's parents (`v(p1, g)` and `v(p2, g)`), with probability defined by a PDF with parameters: `beta(B, B)`.
 
 This gives a high chance for the new value to be the same as one of the parents' values while also allowing for "nudge" style mutations that shift the value slightly towards the other parent. This also slightly compensates for the Simplification of Individual Performance we made earlier by simulating some of the complexity of genotype to phenotype to fitness score mappings.
 
