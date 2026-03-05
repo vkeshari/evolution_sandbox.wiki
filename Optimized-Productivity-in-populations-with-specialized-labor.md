@@ -449,13 +449,13 @@ As seen earlier:
 
 ## Task Randomization
 
-So far, only the scenario where tasks have equal sizes and consistent priorities throughout the simulation has been explored.
+So far, tasks have had equal sizes and consistent priorities throughout the simulation has been explored.
 
-> In the above example, each task has a constant `20` spots available to fill and its priority remains the same as at the beginning of the simulation.
+> In the above example, each task has a constant `20` spots available to fill and its priority remains the same throughout the simulation.
 
 Now, the affect of task randomization can be evaluated.
 
-There are two types of randomization:
+There are two types of task randomization:
 
 * **Random Priorities:**
 * **Random Sizes:** 
