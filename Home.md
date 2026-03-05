@@ -31,7 +31,7 @@ Certain scenarios require autonomy that outlasts human civilizations or lifespan
 
 Before the industrial revolution, horse breeding was the primary engine of specialization. Stables produced distinct lineages for travel, hauling, or battle. Today, we see this in working dogs (K9 units, service dogs, therapy dogs). The "demand" for these traits often shifts faster than natural selection, yet slower than digital iteration.
 
-# A Common Pattern
+## A Common Pattern
 
 These disparate fields share a common architecture:
 
