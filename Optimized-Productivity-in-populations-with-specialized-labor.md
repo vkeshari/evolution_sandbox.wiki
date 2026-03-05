@@ -28,7 +28,7 @@ Below is a typical population with `N = 40` individuals and `T = 4` tasks, with 
   > * Each individual `i` is represented by a vertical slice of 4 genes with each value corresponding to `v(i, g)` or `f(i, t)`.
   > * The scale on the right shows the color assigned to the gene values. Brighter colors represent higher activation for the gene (or higher fitness for the corresponding task) closer to `1`. Dimmer colors represent lower values closer to `0`.
   > * The task assigned to each individual (`a(i)`) is shown as a red bounding box around the individual's respective gene for that task.
-  > * If tasks have priorities, they are ordered by priority on the vertical axis, i.e., `p(1) = 1, p(2) = 2, p(3) = 3, p(4) = 4`, with `1` as the highest priority.
+  > * If tasks have priorities, they are ordered by priority on the vertical axis, i.e., `p(1) = 1, p(2) = 2, p(3) = 3`, and so on, with `1` as the highest priority.
   > * Parameters **Evolution Strategy**, **Random Assignment Priorities** and **Random Assignment Sizes** will be introduced in later sections.
 </details>
 
@@ -40,10 +40,12 @@ Below is a typical population with `N = 40` individuals and `T = 4` tasks, with 
 
 In the case of a single task, assignment is trivial: All individuals are assigned the same one task. Below is the result of evolution
 
- **Population Parameters:**
+**Population Parameters:**
 
 > * `N = 40`
 > * `T = 1`
+
+### Results
 
 <details><summary> Single-task Evolution </summary><br>
 
@@ -82,6 +84,10 @@ With multiple tasks, we need a strategy for task assignment. Three assignment st
 
 For the baseline result, tasks are assigned at random.
 
+> `ASSIGNMENT_STRATEGY = RANDOM`
+
+### Results
+
 <details><summary> Muti-task Evolution with Random Assignment </summary><br>
 
   * <details><summary> Generation: 0 </summary><br>
@@ -111,6 +117,10 @@ Similar to single-task optimization:
 
 Tasks have priorities and are assigned in order of priority with the best available individuals.
 
+> `ASSIGNMENT_STRATEGY = ASSIGNMENT_PRIORITY`
+
+### Results
+
 <details><summary> Muti-task Evolution with Greedy Priority-based Assignment </summary><br>
 
   * <details><summary> Generation: 0 </summary><br>
@@ -130,7 +140,7 @@ Tasks have priorities and are assigned in order of priority with the best availa
   * `F(0) = 0.69`
   * `F(10) = 0.66`
   * `F(100) = 0.60`
-  * Longer-term, the overall Population Fitness plateaus at around `F(100+) = 0.60` .
+  * Longer-term, the overall Population Fitness plateaus at around `F(100+) = 0.60`.
 
 > **What happened?**
 >
@@ -145,6 +155,10 @@ Tasks have priorities and are assigned in order of priority with the best availa
 ### Assignment Matching
 
 For completeness, let us also look at a third assignment strategy that models individuals and assignments as a **Stable Marriage Problem**, with assignment requirements prioritized over individuals' choices.
+
+> `ASSIGNMENT_STRATEGY = ASSIGNMENT_MATCHING`
+
+### Results
 
 <details><summary> Muti-task Evolution with Assignment Matching </summary><br>
 
@@ -165,7 +179,7 @@ For completeness, let us also look at a third assignment strategy that models in
   * `F(0) = 0.82`
   * `F(10) = 0.69`
   * `F(100) = 0.62`
-  * Longer-term, the overall Population Fitness again plateaus at around `F(100+) = 0.60` .
+  * Longer-term, the overall Population Fitness again plateaus at around `F(100+) = 0.60`.
 
 #### The same limitation
 
@@ -175,4 +189,193 @@ Once again, we see the same issue as in Greedy Priority-based Assignment above: 
 
 # High-level Strategies for Multi-task Optimization
 
-(TODO)
+For consistency, the same population parameters are used in this section as before.
+ 
+**Population Parameters:**
+
+> * `N = 40`
+> * `T = 4`
+
+** Evolution Parameters:**
+
+> `ASSIGNMENT_STRATEGY = ASSIGNMENT_PRIORITY`
+
+## No Restrictions
+
+For the baseline result, no restrictions are applied to the population.
+
+> `EVOLUTION_STRATEGY = NO_RESTRICTIONS`
+
+The below results are similar to those in the Greedy Priority-based Assignment sub-section above, but the evolution run is repeated here for quick reference and comparison with other evolution strategies.
+
+### Results
+
+<details><summary> Muti-task Evolution with No Restrictions </summary><br>
+
+  * <details><summary> Generation: 0 </summary><br>
+      <img src="images/population/evolutioncompare/basic/NO_RESTRICTIONS_False_False_p40_a4_g4_i0.png" width = "100%">
+    </details>
+  * <details><summary> Generation: 10 </summary><br>
+      <img src="images/population/evolutioncompare/basic/NO_RESTRICTIONS_False_False_p40_a4_g4_i10.png" width = "100%">
+    </details>
+  * <details><summary> Generation: 100 </summary><br>
+      <img src="images/population/evolutioncompare/basic/NO_RESTRICTIONS_False_False_p40_a4_g4_i100.png" width = "100%">
+    </details>
+</details>
+
+### Observations
+
+* The overall Population Fitness decreases over time, as seen earlier:
+  * `F(0) = 0.78`
+  * `F(10) = 0.69`
+  * `F(100) = 0.65`
+  * The overall Population Fitness plateaus at around `F(100+) = 0.60`.
+
+## Artificial Niches
+
+A common approach to fitness optmization in GAs is to partition the population into as many groups as there are tasks.
+
+Groups are numbered `1` to `T - 1`.
+
+**Population Restrictions**
+
+Individuals whose group `r(i)` is `r(i) = t`:
+
+* Can only be assigned to the corresponding task `t`
+* Can only reproduce with other individuals with `r(i') = t`
+
+> `EVOLUTION_STRATEGY = ALL_RESTRICTIONS`
+
+In this way, individuals in group `r` can optimize their fitness for the specific task `r` in isolation.
+
+> This is how natural evolution works, e.g., in the widely studied case of finches on the Galapagos Islands. The natural division of individuals into groups lets them optimize for survival their individual niches.
+>
+> Similarly, in animal breeding, individuals are split into groups so that each group can optimize for their assigned tasks. This is what eventually leads to the emergence of "breeds" of dogs or horses.
+
+### Results
+
+<details><summary> Muti-task Evolution with Artificial Niches </summary><br>
+
+  * <details><summary> Generation: 0 </summary><br>
+      <img src="images/population/evolutioncompare/basic/ALL_RESTRICTIONS_False_False_p40_a4_g4_i0.png" width = "100%">
+    </details>
+  * <details><summary> Generation: 10 </summary><br>
+      <img src="images/population/evolutioncompare/basic/ALL_RESTRICTIONS_False_False_p40_a4_g4_i10.png" width = "100%">
+    </details>
+  * <details><summary> Generation: 100 </summary><br>
+      <img src="images/population/evolutioncompare/basic/ALL_RESTRICTIONS_False_False_p40_a4_g4_i100.png" width = "100%">
+    </details>
+</details>
+
+### Observations
+
+* Here, groups are ordered left-to-right by the task each group's individuals are restricted to, i.e., if `r(i) = t`, then `a(i) = t`
+* This essentially creates four independent single-task evolution niches.
+* As expected, the overall Population Fitness increases over time:
+  * `F(0) = 0.45`
+  * `F(10) = 0.92`
+  * `F(100) = 0.95`
+  * The overall Population Fitness plateaus at around `F(100+) = 0.96`.
+
+## Excessive Restrictions
+
+When a population is split into groups or artificial niches, two restrictions are placed on individuals:
+
+* An individual can only be assigned the task corresponding to its group
+* An individual can only reproduce with other individuals in its group
+
+We ask the following question:
+
+**What happens if we only place one of these restrictions on individuals?**
+
+The following new strategies appear:
+
+* The population is split into groups and reproduction is restricted to individuals within the same group, but there is no restriction on task assignments.
+* The population is not split into groups, but reproduction is restricted to individuals with the same assigned task.
+
+Let us now look at results with these new evolution strategies.
+
+> Intuitively, it appears that both of these evolution strategies will produce results that are somewhere in-between the `NO_RESTRICTIONS` and `ALL_RESTRICTIONS` strategies.
+
+## Crossover by Group Only
+
+* No restriction is placed on assignment, i.e. any individual can be assigned any task, but
+* An individual can only reproduce with other individuals within its group.
+
+> `EVOLUTION_STRATEGY = CROSSOVER_BY_GROUP_ONLY`
+
+### Results
+
+<details><summary> Muti-task Evolution with Group-Crossover </summary><br>
+
+  * <details><summary> Generation: 0 </summary><br>
+      <img src="images/population/evolutioncompare/basic/CROSSOVER_BY_GROUP_ONLY_False_False_p40_a4_g4_i0.png" width = "100%">
+    </details>
+  * <details><summary> Generation: 10 </summary><br>
+      <img src="images/population/evolutioncompare/basic/CROSSOVER_BY_GROUP_ONLY_False_False_p40_a4_g4_i10.png" width = "100%">
+    </details>
+  * <details><summary> Generation: 100 </summary><br>
+      <img src="images/population/evolutioncompare/basic/CROSSOVER_BY_GROUP_ONLY_False_False_p40_a4_g4_i100.png" width = "100%">
+    </details>
+</details>
+
+### Observations
+
+* The overall Population Fitness shows better results compared to strategy `ALL_RESTRICTIONS`:
+  * `F(0) = 0.72`
+  * `F(10) = 0.85`
+  * `F(100) = 0.93`
+  * The overall Population Fitness plateaus at around `F(100+) = 0.98`.
+* While the overall population fitness achieves a higher value long-term, it is noted that it takes relatively more iterations to get to the same value as strategy `ALL_RESTRICTIONS`.
+
+* It can also be seen that individuals in each group have implicitly developed a specialization in one of the tasks.
+
+> **This result is shocking**.
+>
+> Not only has reducing restrictions on the population produced better (albeit slower) results, the groups have developed similar taskspecializations as if both restrictions were enforced.
+
+> Given the above result, it would be reasonable to expect that the other strategy with reduced restrictions would produce worse results than both `ALL_RESTRICTIONS` and `CROSSOVER_BY_GROUP_ONLY`, so that a combination of the two less-restrictive strategies produces the observed "middle" results in `ALL_RESTRICTIONS`.
+
+## Crossover by Assignment Only
+
+* No restriction is placed on assignment, i.e. any individual can be assigned any task, but
+* An individual can only reproduce with other individuals with the same task assignment.
+  * In practice, groups of individuals are dynamically created based on their assignments in each generation and reproduction is then restricted to within those groups as above.
+
+> `EVOLUTION_STRATEGY = CROSSOVER_BY_ASSIGNMENT_ONLY`
+
+### Results
+
+<details><summary> Muti-task Evolution with Assignment-Crossover </summary><br>
+
+  * <details><summary> Generation: 0 </summary><br>
+      <img src="images/population/evolutioncompare/basic/CROSSOVER_BY_ASSIGNMENT_ONLY_False_False_p40_a4_g4_i0.png" width = "100%">
+    </details>
+  * <details><summary> Generation: 10 </summary><br>
+      <img src="images/population/evolutioncompare/basic/CROSSOVER_BY_ASSIGNMENT_ONLY_False_False_p40_a4_g4_i10.png" width = "100%">
+    </details>
+  * <details><summary> Generation: 100 </summary><br>
+      <img src="images/population/evolutioncompare/basic/CROSSOVER_BY_ASSIGNMENT_ONLY_False_False_p40_a4_g4_i100.png" width = "100%">
+    </details>
+</details>
+
+* Once again, the overall Population Fitness shows better results compared to strategy `ALL_RESTRICTIONS`:
+  * `F(0) = 0.70`
+  * `F(10) = 0.91`
+  * `F(100) = 0.95`
+  * The overall Population Fitness plateaus at around `F(100+) = 0.97`.
+* Note that the groups shown in these graphs are created dynamically in each generation based on individuals' assignments.
+
+> **This is another shocking result.**
+>
+> Not only does this strategy produce the same results and in a similar number of iterations as `ALL_RESTRICTIONS`, it also outperforms it long-term similar to `CROSSOVER_BY_GROUP_ONLY`.
+
+## Inference
+
+It can be inferred from these results that the evolution strategy `ALL_RESTRICTIONS` is not only overly-restrictive, it is also suboptimal compared to the two less-restrictive strategies we have evaluated above.
+
+**In other words, creation of artificial niches is not an optimal soultion to the multi-task fitness optimization problem.**
+
+---
+
+# Long-Term Comparison of Evolution Strategies
