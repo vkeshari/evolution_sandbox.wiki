@@ -225,7 +225,7 @@ Below is a typical population with `N = 40` individuals and `T = 4` tasks, with 
 * The fitness scores for individuals like `i = 18` and `i = 33` above `v(18, 1)` and `v(33, 1)` respectively, instead of that of their strongest task.
   * As a result of this, they will have a lower chance of survival in the next generation.
 
-## Why Greedy Assignment based on Priorities?
+## Why Greedy Assignment based on Task Priorities?
 
 It may seem like a suboptimal choice to use greedy assignment for tasks based on priorities, but it is the most accurate representation of real-world scenarios.
 
