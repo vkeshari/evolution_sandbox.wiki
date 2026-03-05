@@ -189,23 +189,23 @@ With probability `M`, each gene value, after it is picked from crossover, can be
 
 ### Iterations
 
-The creation of a new generation marks the end of the previous iteration and the beginning of the next iteration. At the end of each iteration, we record:
+The creation of a new generation marks the end of the previous iteration and the beginning of the next iteration. At the end of each iteration `j`, we record:
 
-* **Population fitness:** The average fitness across all individuals in the population.
-* **Task fitness:** For each task `t`, the average fitness for all individuals that were assigned task `t`.
+* **Population fitness:** The average fitness across all individuals in the population: `F(j)`
+* **Task fitness:** For each task `t`, the average fitness for all individuals that were assigned task `t`: `Ft(t, j)`
 
 ---
 
 # Example Population
 
-Below is a typical population with `N = 40` individuals and `T = 4` tasks, allowing `10` individuals to be assigned to each task.
+Below is a typical population with `N = 40` individuals and `T = 4` tasks, with `10` individuals assigned to each task.
 
 <details><summary> About this Figure </summary><br>
 
   * On the horizontal axis are individuals. There is one column for each individual in the population.
   * On the vertical axis are genes (or tasks corresponding to each gene). There is one row for each gene / task.
 
-  > * Tasks are ordered by priority on the vertical axis, i.e., `p(1) = 1, p(2) = 2, p(3) = 3, p(4) = 4`
+  > * Tasks are ordered by priority on the vertical axis, i.e., `p(1) = 1, p(2) = 2, p(3) = 3, p(4) = 4`.
   > * Each individual `i` is represented by a vertical slice of 4 genes with each value corresponding to `v(i, g)` or `f(i, t)`.
   > * The scale on the right shows the color assigned to the gene values. Brighter colors represent higher activation for the gene (or higher fitness for the corresponding task) closer to `1`. Dimmer colors represent lower values closer to `0`.
   > * The task assigned to each individual (`a(i)`) is shown as a red bounding box around the individual's respective gene for that task.
@@ -217,7 +217,7 @@ Below is a typical population with `N = 40` individuals and `T = 4` tasks, allow
 
 ### Observations
 
-* The overall population fitness is `0.75`.
+* The overall population fitness is `F(0) = 0.75`.
 * The task with highest priority (`t = 1`) has the most competent individuals greedily assigned to it.
 * As a result of priority-based greedy assignment, some individuals may not be assigned to their strongest task:
   * Individual `i = 18` is assigned task `1` (`a(18) = 1`) even though its strongest gene is for `t = 2`.
@@ -235,7 +235,7 @@ It may seem like a suboptimal choice to use greedy assignment for tasks based on
   * In the case of interstellar travel, fixing hull breaches or damaged radiation shielding.
 * **Agentic AI**, recent retirees are the largest, highest spending and most picky group of travelers, whereas college-age backpackers are the lowest spending and least picky. A travel platform would prioritize the satisfaction of the former group vs the latter to maximize profit.
 
-While we will briefly experiment with other assignment strategies later, greedy priority-based assignment works best for the purpose of our simulation.
+While we will briefly experiment with other assignment strategies in the accompanying report, greedy priority-based assignment works best for the purpose of our simulation.
 
 ---
 
