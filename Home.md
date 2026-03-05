@@ -137,7 +137,7 @@ It is therefore a higher-level optimization framework than what genetic algorith
 
 > [!NOTE]
 >
-> The Evolution Sandbox Library does make all the configuration required for the above non-goals optimization available to you in a single easy-to-read configuration file. However, the evaluation, visualization and optimization tools in this library are only designed for comparing higher-level strategies given a fixed set of rules for the underlying genetic algorithm.
+> The Evolution Sandbox Library does make all the configuration required for the above non-goal optimizations available to you in a single easy-to-read configuration file. However, the evaluation, visualization and optimization tools in this library are only designed for comparing higher-level strategies given a fixed set of rules for the underlying genetic algorithm.
 >
 > Feel free to add your own tools for lower-level optimizations if you wish to experiment with them.
 
