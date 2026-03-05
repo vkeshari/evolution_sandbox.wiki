@@ -11,25 +11,21 @@ In GAs, each individual in a population is defined by a **Genotype**, which rese
 
 Combinations of one or more gene(s) define an individual's capabilities and behavior, and therefore its performance on one or more tasks. This is the individual's **Phenotype**. The phenotype of an individual is not represented by numbers in GAs. Instead, it is implied from the individual's Genotype.
 
-<details><summary> Phenotypes in our examples </summary><br>
-
-  * For animals, the phenotypes are of the type: "size", "fur color", "friendliness", "predisposition to swim", etc. that together define their "breed".
-  * For Autonomous Robots, the phenotypes might be physical and behavioral characteristics of robots such as number of limbs, dimensions of limbs, centre of gravity, flexibility along each axis of rotation, propensity for risk-taking, etc.
-  * For Travel Agentic AI, the phenotypes might be characteristics about how it chooses flights, hotels, activities, etc.: "flights prioritizing budget or convenience", "distance of hotel from public transit", "vegan vs meat diet balance" or "daytime vs nighttime activities balance".
-
-</details>
+> **Phenotypes in our examples**
+>
+> * For animals, the phenotypes are of the type: "size", "fur color", "friendliness", "predisposition to swim", etc. that together define their "breed".
+> * For Autonomous Robots, the phenotypes might be physical and behavioral characteristics of robots such as number of limbs, dimensions of limbs, centre of gravity, flexibility along each axis of rotation, propensity for risk-taking, etc.
+> * For Travel Agentic AI, the phenotypes might be characteristics about how it chooses flights, hotels, activities, etc.: "flights prioritizing budget or convenience", "distance of hotel from public transit", "vegan vs meat diet balance" or "daytime vs nighttime activities balance".
 
 ## Fitness
 
 The measured or estimated performance of an individual on each task (based on its phenotype) is also a list of numbers between 0 and 1, each representing its **Fitness Score** on the respective tasks.
 
-<details><summary> Fitness scores in our examples </summary><br>
-
-  * For animals, it is their performance (measured or estimated) on their various possible real-world jobs.
-  * For robots, it is their performance (measured or estimated) on tasks like fire-fighting, fixing hull-breaches or nuclear fuel leaks, recycling components of robots, assembling new robots, maintaining the "master" computer, operating scientific equipment etc.
-  * For Travel Agentic AI, it might be the (measured or estimated) satisfaction of clients with the travel plans provided by that individual for each travel profile.
-
-</details>
+> **Fitness scores in our examples**
+>
+> * For animals, it is their performance (measured or estimated) on their various possible real-world jobs.
+> * For robots, it is their performance (measured or estimated) on tasks like fire-fighting, fixing hull-breaches or nuclear fuel leaks, recycling components of robots, assembling new robots, maintaining the "master" computer, operating scientific equipment etc.
+> * For Travel Agentic AI, it might be the (measured or estimated) satisfaction of clients with the travel plans provided by that individual for each travel profile.
 
 ## Selection
 
@@ -45,15 +41,19 @@ Certain high-performance individuals from one generation must be selected to pop
 
 In GAs, like in nature, individuals in a population pass their traits to the next generation by creating new individuals through **Reproduction**. They then "die" and are replaced by the next generation. This mimics the natural world, but unlike in the natural world the entire generation is replaced by the next one all at once in GAs. This makes it simpler to track changes in fitness generation-by-generation.
 
-Note that in some GA setups, it is also possible for certain high-fitness individuals to be kept "alive" in the next generation as survivors.
+> In some GA setups, it is also possible for certain high-fitness individuals to be kept "alive" in the next generation as survivors.
 
 ## Crossover and Mutation
 
 Reproduction has two aspects to it.
 
-During **Crossover**, pairs of individuals selected for reproduction produce an offspring whose genome contains the same number of genes as its parents, and each gene of the offspring is a combination of the respective gene in the parents. In nature, one out of the two parents' genes is selected and passed on to the offspring for each gene in the species' genome. In GAs, individuals can crossover with others or with themselves, and each of the resulting genes (values) can be a selected value from one of the parents, or a formulaic combination of the respective values of the parents.
+During **Crossover**, pairs of individuals selected for reproduction produce an offspring whose genome contains the same number of genes as its parents, and each gene of the offspring is a combination of the respective gene in the parents.
 
-In addition, **Mutation** is a change to one or more genes of the offspring that happens completely at random during reproduction. In nature, this can be a random change to the gene's chemical structure. In GAs, a gene's value can be randomly nudged during mutation or completely replaced by a new random value between 0 and 1.
+> In nature, one out of the two parents' genes is selected and passed on to the offspring for each gene in the species' genome. In GAs, individuals can crossover with others or with themselves, and each of the resulting genes (values) can be a selected value from one of the parents, or a formulaic combination of the respective values of the parents.
+
+In addition, **Mutation** is a change to one or more genes of the offspring that happens completely at random during reproduction.
+
+> In nature, this can be a random change to the gene's chemical structure. In GAs, a gene's value can be randomly nudged during mutation or completely replaced by a new random value between 0 and 1.
 
 ## Iterations
 
@@ -124,8 +124,6 @@ We assume that:
 
 This makes it easy to track the performance of the population on individual tasks with the same number of individuals performing the same task.
 
-> [!NOTE]
->
 > This does not mean that there will always be the same number of individuals required for or assigned to each task. It simply means that, if necessary, it is possible to split the population into smaller groups of equal size.
 
 **Simplification of Individual Performance**
@@ -137,8 +135,6 @@ We assume that:
 
 As a result of this simplification, the genotype of an individual directly translates to the combined impact of its phenotype on the performance of the corresponding tasks.
 
-> [!NOTE]
->
 > It may seem like a gross oversimplification, but it does not impact the quantitative analysis of higher-level strategies. This is because fitness on a task is a function of the traits in the phenotype, each of which is a function of the genes in the genotype. We are simply replacing both of these mappings with identity functions. In other words, we are directly simulating the fitness instead of the constituent phenotypes and genotypes that produce that fitness.
 >
 > Simulating each of these individually only complicates our computations without adding value to the higher-level comparison we want to do on our evolution strategies.
@@ -149,15 +145,15 @@ As a result of this simplification, the genotype of an individual directly trans
 
 Tasks have priorities.
 
-The priority of each task `t` is represented as: `p(t)`, which is between `1` and `T`.
+The priority of each task `t` is represented as: `p(t)`, which is between `1` and `T`, with `1` as the highest priority.
+
+### Task Assignment
 
 Tasks are filled greedily and in order of priority by the best available individuals for each task.
 
 > This implies that only the task with the highest priority is guaranteed to get the most qualified individuals assigned to it. An individual who might have the highest fitness for task priority 2 might be assigned to task priority 1 if it is among the individuals with the highest fitness for task priority 1.
-
-The lowest priority task always gets the leftover individuals assigned to it after all other `T - 1` tasks have been assigned.
-
-### Assignment
+>
+> The lowest priority task always gets the leftover individuals assigned to it after all other `T - 1` tasks have been assigned.
 
 When individual `i` is assigned to task `t`, we represent it as: `a(i) = t`.
 
