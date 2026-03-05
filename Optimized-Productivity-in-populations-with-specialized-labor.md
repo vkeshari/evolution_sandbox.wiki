@@ -59,7 +59,7 @@ Below is the result of evolution with the following population parameters:
 
 As expected:
 * The most fit genes are selected in each generation,
-* "Better" genes appeaar periodically due to mutation with higher priority of selection, and
+* "Better" genes appear periodically due to mutation and are selected with higher priority, and
 * The overall Population Fitness increases over time:
   * `F(0) = 0.49`
   * `F(10) = 0.91`
