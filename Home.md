@@ -246,7 +246,7 @@ Below is a typical population with `N = 40` individuals and `T = 4` tasks, allow
   * On the horizontal axis are individuals. There is one column for each individual in the population.
   * On the vertical axis are genes (or tasks corresponding to each gene). There is one row for each gene / task.
 
-  > * Tasks are ordered by priority on the vertical axis, i.e., `p(1) > p(2) > p(3) > p(4)`
+  > * Tasks are ordered by priority on the vertical axis, i.e., `p(1) = 1, p(2) = 2, p(3) = 3, p(4) = 4`
   > * Each individual `i` is represented by a vertical slice of 4 genes with each value corresponding to `v(i, g)` or `f(i, t)`.
   > * The scale on the right shows the color assigned to the gene values. Brighter colors represent higher activation for the gene (or higher fitness for the corresponding task) closer to `1`. Dimmer colors represent lower values closer to `0`.
   > * The task assigned to each individual (`a(i)`) is shown as a red bounding box around the individual's respective gene for that task.
@@ -260,10 +260,11 @@ Below is a typical population with `N = 40` individuals and `T = 4` tasks, allow
 
 * The overall population fitness is `0.75`.
 * The task with highest priority (`t = 1`) has the most competent individuals greedily assigned to it.
-* Individual `i = 18` is assigned task `t = 1` (`a(18) = 1`) even though its strongest gene is for `t = 2`. This shows how priority-based greedy assignment works.
-* Similarly, individual `i = 33` is assigned task `t = 1` (`a(33) = 1`), even though their strongest task is the lowest priority task `t = 4`.
-
-Note that individuals like `i = 18` and `i = 33` above who do not get assigned their strongest task will be evaluated for selection based on their fitness scores on the task they were actually assigned (`t = 1`), or `v(18, 1)` and `v(33, 1)` respectively.
+* As a result of priority-based greedy assignment, some individuals may not be assigned to their strongest task:
+  * Individual `i = 18` is assigned task `1` (`a(18) = 1`) even though its strongest gene is for `t = 2`.
+  * Individual `i = 33` is assigned task `1` (`a(33) = 1`), even though its strongest task is the lowest priority task `t = 4`.
+* The fitness scores for individuals like `i = 18` and `i = 33` above `v(18, 1)` and `v(33, 1)` respectively, instead of that of their strongest task.
+  * As a result of this, they will have a lower chance of survival in the next generation.
 
 ### Why Greedy Assignment based on Priorities?
 
