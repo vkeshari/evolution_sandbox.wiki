@@ -132,15 +132,15 @@ Tasks have priorities and are assigned in order of priority with the best availa
   * `F(100) = 0.60`
   * Longer-term, the overall Population Fitness plateaus at around `F(100+) = 0.60` .
 
-#### What happened?
-
-* Because higher-priority tasks get the best available individuals, the fitness score of each individual is not the "best" gene in its genome, but the value of the genome of the task assigned to it.
-* If a task (regardless of priority) has individuals with the highest fitness scores, evolution will optimize for that task until a mutation creates an individual with an even higher priority that is assigned to another task.
-* Evolution will therefore keep optimizing for one task at a time forever.
+> **What happened?**
+>
+> * Because higher-priority tasks get the best available individuals, the fitness score of each individual is not the "best" gene in its genome, but the value of the genome of the task assigned to it.
+> * If a task (regardless of priority) has individuals with the highest fitness scores, evolution will optimize for that task until a mutation creates an individual with an even higher priority that is assigned to another task.
+> * Evolution will therefore keep optimizing for one task at a time forever.
 
 **This is why we must optimize multi-task evolution with higher-level strategies.**
 
-Greedy Priority-based Assignment is the best representation of the real world, and we want it to produce results that are not only better than random assignment, but also close to or at-par with the results seen in single-task evolution.
+> Greedy Priority-based Assignment is the best representation of the real world, and we want it to produce results that are not only better than random assignment, but also close to or at-par with the results seen in single-task evolution.
 
 ### Assignment Matching
 
@@ -161,13 +161,13 @@ For completeness, let us also look at a third assignment strategy that models in
 
 ### Observations
 
-* In a counter-intuitive result, the overall Population Fitness decreases over time:
+* Once again, the overall Population Fitness decreases over time:
   * `F(0) = 0.82`
   * `F(10) = 0.69`
   * `F(100) = 0.62`
   * Longer-term, the overall Population Fitness again plateaus at around `F(100+) = 0.60` .
 
-#### The same issue
+#### The same limitation
 
 Once again, we see the same issue as in Greedy Priority-based Assignment above: The task with the "best" individuals assigned to it gets optimized for while other tasks have to settle for genes coding for the unused genes of those individuals.
 
