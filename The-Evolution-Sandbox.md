@@ -241,4 +241,4 @@ While we will briefly experiment with other assignment strategies in the accompa
 
 > [!TIP]
 >
-> Head over to the [[report | Optimized Productivity in populations with specialized labor]] for experiments and results in optimizing long-term population fitness in the Evolution Sandbox. 
+> Head over to the [[report | Optimized Productivity in populations with specialized labor]] for experiments and results in optimizing long-term population fitness using the Evolution Sandbox. 
