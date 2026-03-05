@@ -332,7 +332,7 @@ Let us now look at results with these new evolution strategies.
 
 * It can also be seen that individuals in each group have implicitly developed a specialization in one of the tasks.
 
-> **This is a shocking result.**.
+> **This is a shocking result.**
 >
 > Not only has reducing restrictions on the population produced better (albeit slower) results, the groups have developed similar task specializations as if both restrictions were enforced.
 
