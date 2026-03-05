@@ -54,7 +54,7 @@ Genetic Algorithms, in general, have the following common steps and properties w
 
 ### Genotypes
 
-In GAs, each individual in a population is defined by a **Genotype**, which resembles a sequence of genes in natural organisms. The genotype is represented as a list of numbers between 0 and 1 that each define the "level of activation" of the respective gene in that individual's genome.
+In GAs, each individual in a population is defined by a **Genotype**, which resembles a sequence of genes in natural organisms. The genotype is represented as a list of numbers between 0 and 1 that define the "level of activation" of the respective gene in that individual's genome.
 
 ### Phenotypes
 
@@ -96,7 +96,7 @@ Reproduction has two aspects to it.
 
 During **Crossover**, pairs of individuals selected for reproduction produce an offspring whose genome contains the same number of genes as its parents, and each gene of the offspring is a combination of the respective gene in the parents. In nature, one out of the two parents' genes is selected and passed on to the offspring for each gene in the species' genome. In GAs, individuals can crossover with others or with themselves, and each of the resulting genes (values) can be a selected value from one of the parents, or a formulaic combination of the respective values of the parents.
 
-In addition, **Mutation** is a change to one or more genes of the offsrping that happens completely at random during reproduction. In nature, this can be a random change to the gene's chemical structure. In GAs, a gene's value can be randomly nudged during mutation or completely replaced by a new random value between 0 and 1.
+In addition, **Mutation** is a change to one or more genes of the offspring that happens completely at random during reproduction. In nature, this can be a random change to the gene's chemical structure. In GAs, a gene's value can be randomly nudged during mutation or completely replaced by a new random value between 0 and 1.
 
 ### Iterations
 
@@ -120,7 +120,7 @@ This is Evolution.
 
 ## Experimental Setup
 
-The **Evolution Sandbox** is setup in the following way.
+The **Evolution Sandbox** is set up in the following way.
 
 ### Goal
 
@@ -143,7 +143,7 @@ It is therefore a higher-level optimization framework than what genetic algorith
 
 ### The Genetic Algorithm
 
-The underlying genetic algorithm in the Evolution Sandbox is setup with the following parameters:
+The underlying genetic algorithm in the Evolution Sandbox is set up with the following parameters:
 
 #### Population Parameters
 
@@ -220,7 +220,7 @@ Once individual pairs have been selected, each of the `N` pairs produces one ind
 
 **Crossover**
 
-During crossover, each value for each gene for the new individual `v(i, g)` is picked from all values between the respective values of the same genes in it's parents (`v(p1, g)` and `v(p2, g)`), with probability defined by a PDF with parameters: `beta(B, B)`.
+During crossover, each value for each gene for the new individual `v(i, g)` is picked from all values between the respective values of the same genes in its parents (`v(p1, g)` and `v(p2, g)`), with probability defined by a PDF with parameters: `beta(B, B)`.
 
 This gives a high chance for the new value to be the same as one of the parents' values while also allowing for "nudge" style mutations that shift the value slightly towards the other parent. This also slightly compensates for the Simplification of Individual Performance we made earlier by simulating some of the complexity of genotype to phenotype to fitness score mappings.
 
@@ -274,7 +274,7 @@ Below is a typical population with `N = 40` individuals and `T = 4` tasks, allow
 
 It may seem like a suboptimal choice to use greedy assignment for tasks based on priorities, but it is the most accurate representation of real-world scenarios.
 
-* **Animal Breeding**: Different "jobs" for horses, dogs, etc. fetch different prices for the breeders. For example, racing horses will always fetch the highest prices and it is in the best interst of the stables to assign the best possible horses for that role to stay competitive.
+* **Animal Breeding**: Different "jobs" for horses, dogs, etc. fetch different prices for the breeders. For example, racing horses will always fetch the highest prices and it is in the best interest of the stables to assign the best possible horses for that role to stay competitive.
 * **Autonomous Robots**: Tasks that involve survival will always be higher priority:
   * In the case of nuclear waste management, fixing fuel leaks or fighting fires.
   * In the case of interstellar travel, fixing hull breaches or damaged radiation shielding.
