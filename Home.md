@@ -137,7 +137,7 @@ It is therefore a higher-level optimization framework than what genetic algorith
 
 > [!NOTE]
 >
-> The Evolution Sandbox Library does make all the configuration required for the above non-goals optimizations available to you in a single easy-to-read configuration file if you want to experiment with them. However, the evaluation, visualization and optimization tools in this library are only designed for comparing higher-level strategies given a fixed set of rules for the underlying genetic algorithm.
+> The Evolution Sandbox Library does make all the configuration required for the above non-goals optimization available to you in a single easy-to-read configuration file. However, the evaluation, visualization and optimization tools in this library are only designed for comparing higher-level strategies given a fixed set of rules for the underlying genetic algorithm.
 >
 > Feel free to add your own tools for lower-level optimizations if you wish to experiment with them.
 
@@ -182,7 +182,7 @@ As a result of this simplification, the genotype of an individual directly trans
 
 > [!NOTE]
 >
-> It may seem like a gross oversimplification, but it does not impact the quantitative analysis of higher-level strategies. This is because fitness on a task is a function of the traits in the phenotype, each of which is a function of the genes in the genotype. We are simply replacing both of these functions with identity functions. In other words, we are directly simulating the fitness instead of the constituent phenotypes and genotypes that produce that fitness.
+> It may seem like a gross oversimplification, but it does not impact the quantitative analysis of higher-level strategies. This is because fitness on a task is a function of the traits in the phenotype, each of which is a function of the genes in the genotype. We are simply replacing both of these mappings with identity functions. In other words, we are directly simulating the fitness instead of the constituent phenotypes and genotypes that produce that fitness.
 >
 > Simulating each of these individually only complicates our computations without adding value to the higher-level comparison we want to do on our evolution strategies.
 
