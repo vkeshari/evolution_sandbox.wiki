@@ -457,5 +457,150 @@ Now, the effect of task randomization can be evaluated.
 
 There are two types of task randomization:
 
-* **Random Priorities:**
-* **Random Sizes:** 
+* **Random Priorities:** Assignment priorities change over time.
+* **Random Sizes:** The number of individuals assigned to each task changes over time.
+
+To test the resilience of the Evolution Strategies introduced above, task priorities and sizes will be randomized for every new generation.
+
+## Random Task Priorities
+
+In every new generation, the priorities of tasks is shuffled.
+
+> `RANDOMIZE_ASSIGNMENT_PRIORITIES = True`
+
+### Results
+
+<details><summary> View Figure </summary><br>
+  <img src="images/fitness/randomness/NOFIT_BYSTRATEGY_VAR_True_False_p200_a10_g10_i1000_r100.png" width = "100%">
+</details>
+
+### Obeservations
+
+There is very little change in performance compared to no task randomization.
+* `CROSSOVER_BY_ASSIGNMENT_ONLY` performs best.
+* Both `ALL_RESTRICTIONS` and `CROSSOVER_BY_GROUP_ONLY` are close behind, but the former continues to be faster to optimize.
+* `NO_RESTRICTIONS` notably performs worse than before.
+* It should be noted that all three non-trivial strategies take slightly longer to get to `F = 0.95` than before.
+
+Therefore, all three non-trivial evolution strategies are resilient to task priority prioritization.
+
+## Random Task Sizes
+
+In every new generation, the number of individuals required for each task is randomized to be between `0.5x` to `2x` of the default.
+
+> * Without randomization, each task has `N / T` available slots to fill.
+> * With randomization, each task has between `N / 2T` and `2N / T` available slots. The sum of all available slots continues to be `N`, so that there continue to be as many task slots as there are individuals.
+
+> `RANDOMIZE_ASSIGNMENT_SIZES = True`
+
+### Results
+
+<details><summary> View Figure </summary><br>
+  <img src="images/fitness/randomness/NOFIT_BYSTRATEGY_VAR_False_True_p200_a10_g10_i1000_r100.png" width = "100%">
+</details>
+
+### Obeservations
+
+There is a big difference in performance for all non-trivial evolution strategies.
+* `NO_RESTRICTIONS` is notably unaffected by this randomization.
+* All other evolution strategies see large drops in long-term population fitness:
+  * `ALL_RESTRICTIONS` drops to `F = 0.82`.
+  * `CROSSOVER_BY_ASSIGNMENT_ONLY` drops to `F = 0.86`.
+  * `CROSSOVER_BY_GROUP_ONLY` drops to `F = 0.90`.
+* Similarly all other evolution strategies also take longer to first get to `F = 0.90`, and none of them ever reach `F = 0.95`.
+  * `CROSSOVER_BY_ASSIGNMENT_ONLY` continues to optimize the fastest.
+  * `CROSSOVER_BY_GROUP_ONLY` now optimizes faster than `ALL_RESTRICTIONS`, and reaches the highest long-term population fitness too.
+
+Therefore, randomizing task sizes has a big effect not only on the long-term population fitness of all non-trivial evolution strategies, with no strategy exceeding `F = 0.90`, but also changes the ordering of strategies so that `CROSSOVER_BY_GROUP_ONLY` produces the best results long-term.
+
+## Both Task Randomizations Together
+
+In every new generation, tasks priorites are shuffled and their available slots randomized as described above.
+
+> `RANDOMIZE_ASSIGNMENT_PRIORITIES = True`
+> `RANDOMIZE_ASSIGNMENT_SIZES = True`
+
+### Results
+
+<details><summary> View Figure </summary><br>
+  <img src="images/fitness/randomness/NOFIT_BYSTRATEGY_VAR_True_True_p200_a10_g10_i1000_r100.png" width = "100%">
+</details>
+
+### Observations
+
+As expected, there is a drop in performance for all evolution strategies.
+* `NO_RESTRICTIONS` shows a similar drop as in the case where only task priorities were randomized.
+* `ALL_RESTRICTIONS` shows a similar drop as in the case where only task sizes were randomized.
+
+> Together, these evolution strategies show the following resilience properties:
+>
+> * `NO_RESTRICTIONS` is resilient to changes in task sizes.
+>   * This is expected as there is partitioning of the population.
+> * `ALL_RESTRICTIONS` is resilient to changes in task priorities.
+>   * This is also expected, as the individuals in each group are isolated into niches and can only work on the task assigned to their group.
+
+The more interesting results are seen in the less-restrictive evolution strategies introduced in this report:
+* `CROSSOVER_BY_ASSIGNMENT_ONLY` shows a further drop in performance, matching that of `ALL_RESTRICTIONS` long-term. However, it continues to be the fastest to initial optmization (up to iteration ~5).
+* `CROSSOVER_BY_GROUP_ONLY` emerges as the most resilient strategy, outperforming all others in long-term optimization. It is only outperformed by `CROSSOVER_BY_ASSIGNMENT_ONLY` in initial optimization speed.
+
+## A Closer Look
+
+A closer look at only the first 100 iterations of the same experiments as above shows the differences between various evolution strategies in the initial phase of optimization.
+
+<details><summary> Evolution Strategies by Task Randomization </summary><br>
+
+  * <details><summary> No Randomization </summary><br>
+      <img src="images/fitness/randomness_zoom/NOFIT_BYSTRATEGY_VAR_False_False_p200_a10_g10_i1000_r100.png" width = "100%">
+    </details>
+  * <details><summary> Random Task Priorities </summary><br>
+      <img src="images/fitness/randomness_zoom/NOFIT_BYSTRATEGY_VAR_True_False_p200_a10_g10_i1000_r100.png" width = "100%">
+    </details>
+  * <details><summary> Random Task Sizes </summary><br>
+      <img src="images/fitness/randomness_zoom/NOFIT_BYSTRATEGY_VAR_False_True_p200_a10_g10_i1000_r100.png" width = "100%">
+    </details>
+  * <details><summary> Random Task Priorities and Sizes </summary><br>
+      <img src="images/fitness/randomness_zoom/NOFIT_BYSTRATEGY_VAR_True_True_p200_a10_g10_i1000_r100.png" width = "100%">
+    </details>
+</details>
+
+A similar closer look at the first 100 iterations of the same experiments, but with each graph now showing differences in performance for the same evolution strategy with different task randomizations.
+
+<details><summary> Task Randomization by Evolution Strategy </summary><br>
+
+  * <details><summary> NO_RESTRICTIONS </summary><br>
+      <img src="images/fitness/randomness_zoom/NOFIT_BYRANDOMNESS_NO_RESTRICTIONS_VAR_VAR_p200_a10_g10_i1000_r100.png" width = "100%">
+    </details>
+  * <details><summary> ALL_RESTRICTIONS </summary><br>
+      <img src="images/fitness/randomness_zoom/NOFIT_BYRANDOMNESS_ALL_RESTRICTIONS_VAR_VAR_p200_a10_g10_i1000_r100.png" width = "100%">
+    </details>
+  * <details><summary> CROSSOVER_BY_ASSIGNMENT_ONLY </summary><br>
+      <img src="images/fitness/randomness_zoom/NOFIT_BYRANDOMNESS_CROSSOVER_BY_ASSIGNMENT_ONLY_ VAR_VAR_p200_a10_g10_i1000_r100.png" width = "100%">
+    </details>
+  * <details><summary> CROSSOVER_BY_GROUP_ONLY </summary><br>
+      <img src="images/fitness/randomness_zoom/NOFIT_BYRANDOMNESS_CROSSOVER_BY_GROUP_ONLY_VAR_VAR_p200_a10_g10_i1000_r100.png" width = "100%">
+    </details>
+</details>
+
+### Observations
+
+The observations are the same as earlier, but the second set of graphs makes the resilience of each strategy to task randomization more clear.
+
+In particular we note that:
+* `CROSSOVER_BY_ASSIGNMENT_ONLY` optimizes quickly regardless of randomization, with varying results in long-term optimization.
+* `CROSSOVER_BY_GROUP_ONLY` optimizes better long-term, with only the speed of optimization affected by randomization.
+
+## How many Groups?
+
+So far, all non-trivial evolution strategies have divided the population into as many groups as number of tasks, but with evolution strategy `CROSSOVER_BY_GROUP_ONLY`, there is an additional parameter for optimization: Number of groups to divide the population into.
+
+> `NO_RESTRICTIONS` does not have this parameter by definition.
+> `ALL_RESTRICTIONS` must have at least as many groups as number of tasks by definition, and adding more groups will only create redundant niches.
+> `CROSSOVER_BY_ASSIGNMENT_ONLY` does not have a concept of groups to begin with, with groups created dynamically by task assignment for the purpose of controlling reproduction.
+
+This unique experiment will be run with the following parameters:
+
+(TODO)
+
+---
+
+# Key Results
