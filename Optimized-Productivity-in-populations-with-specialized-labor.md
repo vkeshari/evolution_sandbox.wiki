@@ -535,9 +535,9 @@ As expected, there is a drop in performance for all evolution strategies.
 > Together, these evolution strategies show the following resilience properties:
 >
 > * `NO_RESTRICTIONS` is resilient to changes in task sizes.
->   * This is expected as there is partitioning of the population.
+>   * This is expected as there is no partitioning of the population.
 > * `ALL_RESTRICTIONS` is resilient to changes in task priorities.
->   * This is also expected, as the individuals in each group are isolated into niches and can only work on the task assigned to their group.
+>   * This is also expected, as the individuals in each group are isolated into niches and can only work on the task assigned to their group, making priorities redundant.
 
 The more interesting results are seen in the less-restrictive evolution strategies introduced in this report:
 * `CROSSOVER_BY_ASSIGNMENT_ONLY` shows a further drop in performance, matching that of `ALL_RESTRICTIONS` long-term. However, it continues to be the fastest to initial optmization (up to iteration ~5).
@@ -574,7 +574,7 @@ A similar closer look at the first 100 iterations of the same experiments, but w
       <img src="images/fitness/randomness_zoom/NOFIT_BYRANDOMNESS_ALL_RESTRICTIONS_VAR_VAR_p200_a10_g10_i1000_r100.png" width = "100%">
     </details>
   * <details><summary> CROSSOVER_BY_ASSIGNMENT_ONLY </summary><br>
-      <img src="images/fitness/randomness_zoom/NOFIT_BYRANDOMNESS_CROSSOVER_BY_ASSIGNMENT_ONLY_ VAR_VAR_p200_a10_g10_i1000_r100.png" width = "100%">
+      <img src="images/fitness/randomness_zoom/NOFIT_BYRANDOMNESS_CROSSOVER_BY_ASSIGNMENT_ONLY_VAR_VAR_p200_a10_g10_i1000_r100.png" width = "100%">
     </details>
   * <details><summary> CROSSOVER_BY_GROUP_ONLY </summary><br>
       <img src="images/fitness/randomness_zoom/NOFIT_BYRANDOMNESS_CROSSOVER_BY_GROUP_ONLY_VAR_VAR_p200_a10_g10_i1000_r100.png" width = "100%">
@@ -593,11 +593,28 @@ In particular we note that:
 
 So far, all non-trivial evolution strategies have divided the population into as many groups as number of tasks, but with evolution strategy `CROSSOVER_BY_GROUP_ONLY`, there is an additional parameter for optimization: Number of groups to divide the population into.
 
-> `NO_RESTRICTIONS` does not have this parameter by definition.
-> `ALL_RESTRICTIONS` must have at least as many groups as number of tasks by definition, and adding more groups will only create redundant niches.
-> `CROSSOVER_BY_ASSIGNMENT_ONLY` does not have a concept of groups to begin with, with groups created dynamically by task assignment for the purpose of controlling reproduction.
+> * `NO_RESTRICTIONS` does not have this parameter by definition.
+> * `ALL_RESTRICTIONS` must have at least as many groups as number of tasks by definition, and adding more groups will only create redundant niches.
+> * `CROSSOVER_BY_ASSIGNMENT_ONLY` does not have a concept of groups to begin with, with groups created dynamically in each generation based on task assignment for the purpose of controlling reproduction.
 
 This unique experiment will be run with the following parameters:
+
+ 
+**Population Parameters:**
+
+> * `N = ?`
+> * `T = ?`
+
+**Evolution Parameters:**
+
+> * `EVOLUTION_STRATEGY = CROSSOVER_BY_GROUP_ONLY`
+> * `ASSIGNMENT_STRATEGY = ASSIGNMENT_PRIORITY`
+> * Number of iterations: `?`
+
+**Aggregation Parameters**
+
+> * Number of simulation runs = `100`
+> * `FITNESS_AGGREGATION_TYPE = AVERAGE`
 
 (TODO)
 
