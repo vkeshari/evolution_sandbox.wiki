@@ -474,7 +474,7 @@ In every new generation, the priorities of tasks is shuffled.
   <img src="images/fitness/randomness/NOFIT_BYSTRATEGY_VAR_True_False_p200_a10_g10_i1000_r100.png" width = "100%">
 </details>
 
-### Obeservations
+### Observations
 
 There is very little change in performance compared to no task randomization.
 * `CROSSOVER_BY_ASSIGNMENT_ONLY` performs best.
@@ -499,7 +499,7 @@ In every new generation, the number of individuals required for each task is ran
   <img src="images/fitness/randomness/NOFIT_BYSTRATEGY_VAR_False_True_p200_a10_g10_i1000_r100.png" width = "100%">
 </details>
 
-### Obeservations
+### Observations
 
 There is a big difference in performance for all non-trivial evolution strategies.
 * `NO_RESTRICTIONS` is notably unaffected by this randomization.
