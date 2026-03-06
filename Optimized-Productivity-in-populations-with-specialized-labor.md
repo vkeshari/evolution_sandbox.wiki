@@ -84,7 +84,7 @@ With multiple tasks, we need a strategy for task assignment. Three assignment st
 
 For the baseline result, tasks are assigned at random.
 
-> `ASSIGNMENT_STRATEGY = RANDOM`
+> * `ASSIGNMENT_STRATEGY = RANDOM`
 
 ### Results
 
@@ -117,7 +117,7 @@ Similar to single-task optimization:
 
 Tasks have priorities and are assigned in order of priority with the best available individuals.
 
-> `ASSIGNMENT_STRATEGY = ASSIGNMENT_PRIORITY`
+> * `ASSIGNMENT_STRATEGY = ASSIGNMENT_PRIORITY`
 
 ### Results
 
@@ -156,7 +156,7 @@ Tasks have priorities and are assigned in order of priority with the best availa
 
 For completeness, let us also look at a third assignment strategy that models individuals and assignments as a **Stable Marriage Problem**, with assignment requirements prioritized over individuals' choices.
 
-> `ASSIGNMENT_STRATEGY = ASSIGNMENT_MATCHING`
+> * `ASSIGNMENT_STRATEGY = ASSIGNMENT_MATCHING`
 
 ### Results
 
@@ -198,13 +198,13 @@ For consistency, the same population parameters are used in this section as befo
 
 **Evolution Parameters:**
 
-> `ASSIGNMENT_STRATEGY = ASSIGNMENT_PRIORITY`
+> * `ASSIGNMENT_STRATEGY = ASSIGNMENT_PRIORITY`
 
 ## No Restrictions
 
 For the baseline result, no restrictions are applied to the population.
 
-> `EVOLUTION_STRATEGY = NO_RESTRICTIONS`
+> * `EVOLUTION_STRATEGY = NO_RESTRICTIONS`
 
 The below results are similar to those in the Greedy Priority-based Assignment sub-section above, but the evolution run is repeated here for quick reference and comparison with other evolution strategies.
 
@@ -244,7 +244,7 @@ Individuals whose group `r(i)` is `r(i) = t`:
 * Can only be assigned to the corresponding task `t`
 * Can only reproduce with other individuals `i'` with group assignment `r(i') = t`
 
-> `EVOLUTION_STRATEGY = ALL_RESTRICTIONS`
+> * `EVOLUTION_STRATEGY = ALL_RESTRICTIONS`
 
 In this way, individuals in group `r` can optimize their fitness for the specific task `r` in isolation.
 
@@ -397,15 +397,15 @@ In this section, we will use the following parameters in each simulation:
 
 **Evolution Parameters:**
 
-> `ASSIGNMENT_STRATEGY = ASSIGNMENT_PRIORITY`
-> Number of iterations: `1000`
-> Number of iterations shown: `500`
+> * `ASSIGNMENT_STRATEGY = ASSIGNMENT_PRIORITY`
+> * Number of iterations: `1000`
+> * Number of iterations shown: `500`
 
 **Aggregation Parameters**
 
-> Number of simulation runs = `100`
-> `FITNESS_AGGREGATION_TYPE = AVERAGE`
-> `TIME_AGGREGATION_TYPE = MEDIAN`
+> * Number of simulation runs = `100`
+> * `FITNESS_AGGREGATION_TYPE = AVERAGE`
+> * `TIME_AGGREGATION_TYPE = MEDIAN`
 
 ## Fitness Optimization Representation
 
@@ -466,7 +466,7 @@ To test the resilience of the Evolution Strategies introduced above, task priori
 
 In every new generation, the priorities of tasks is shuffled.
 
-> `RANDOMIZE_ASSIGNMENT_PRIORITIES = True`
+> * `RANDOMIZE_ASSIGNMENT_PRIORITIES = True`
 
 ### Results
 
@@ -517,8 +517,8 @@ Therefore, randomizing task sizes has a big effect not only on the long-term pop
 
 In every new generation, tasks priorites are shuffled and their available slots randomized as described above.
 
-> `RANDOMIZE_ASSIGNMENT_PRIORITIES = True`
-> `RANDOMIZE_ASSIGNMENT_SIZES = True`
+> * `RANDOMIZE_ASSIGNMENT_PRIORITIES = True`
+> * `RANDOMIZE_ASSIGNMENT_SIZES = True`
 
 ### Results
 
