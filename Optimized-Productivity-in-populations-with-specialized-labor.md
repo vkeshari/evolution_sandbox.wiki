@@ -727,15 +727,28 @@ This unique experiment will be run with the following parameters:
 
 > Note that darker colors represent higher fitness.
 
-**No Task Randomization**
-
-**Random Task Priorities**
-
-**Random Task Sizes**
-
-**Random Task Priorities and Sizes**
+<details><summary> No Task Randomization </summary><br>
+  <img src="images/tuning/gt/False_False_p600_i100_r10.png" width = "100%">
+</details>
+<details><summary> Random Task Priorities </summary><br>
+  <img src="images/tuning/gt/True_False_p600_i100_r10.png" width = "100%">
+</details>
+<details><summary> Random Task Sizes </summary><br>
+  <img src="images/tuning/gt/False_True_p600_i100_r10.png" width = "100%">
+</details>
+<details><summary> Random Task Priorities and Sizes </summary><br>
+  <img src="images/tuning/gt/True_True_p600_i100_r10.png" width = "100%">
+</details>
 
 ### Observations
+
+* Creating less groups than number of tasks produces noticeably worse results.
+  * This is expected as larger groups have to accomodate multiple tasks, and therefore have limitations similar to the evolution strategy `NO_RESTRICTIONS`.
+  * Interestingly, randomizing task priorities causes a larger drop in performance than randomizing task sizes does. This is the only scenario among all results so far where this pattern is observed.
+* When more groups than tasks are created:
+  * There is little effect if task priorities are not randomized.
+  * Randomizing task sizes has no effect on performance.
+  * If both task priorities and task sizes are randomized, there is a small improvement in performance if more groups are created. In other words, smaller groups produce better results.
 
 ---
 
