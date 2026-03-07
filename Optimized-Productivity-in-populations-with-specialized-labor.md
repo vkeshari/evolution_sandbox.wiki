@@ -36,6 +36,9 @@ Below is a typical population with `N = 40` individuals and `T = 4` tasks, with 
   <img src="images/population/intro/NO_RESTRICTIONS_False_False_p40_a4_g4_i0.png" width = "100%">
 </details>
 
+> [!TIP]
+> Collapse figures after you are done with them for improved readability. There are 50+ graphs in this report and they will clutter the page if left opened.
+
 ## Single-task Evolution
 
 In the case of a single task, assignment is trivial: All individuals are assigned the same one task. Below is the result of evolution
@@ -754,7 +757,7 @@ This unique experiment will be run with the following parameters:
 
 # Key Results
 
-Below are the key results from this research:
+Below are the key results from this research.
 
 In populations with specialization of labor and greedy assignment of tasks based on priority:
 * Artificial niche creation is a suboptimal strategy for long-term optimization of population fitness.
