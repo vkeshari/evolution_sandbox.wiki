@@ -765,3 +765,5 @@ In populations with specialization of labor and greedy assignment of tasks based
 * If it is known ahead of time that the number of individuals required for each task will not change (or see little change) over time, the best strategy is to restrict reproduction in each generation to only between individuals that were assigned the same task in that generation.
 * If the number of individuals required for each task can change (or will change), the best strategy is to divide the population into at least as many groups as there are number of tasks and restrict reproduction to individuals within the same group.
   * Additionally, if the priorities of tasks may also change over time, it is recommended to create as many groups as possible for best results.
+
+---
