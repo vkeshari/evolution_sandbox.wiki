@@ -39,7 +39,7 @@ Certain high-performance individuals from one generation must be selected to pop
 
 ## Reproduction
 
-In GAs, like in nature, individuals in a population pass their traits to the next generation by creating new individuals through **Reproduction**. They then "die" and are replaced by the next generation. This mimics the natural world, but unlike in the natural world the entire generation is replaced by the next one all at once in GAs. This makes it simpler to track changes in fitness generation-by-generation.
+In GAs, like in nature, individuals in a population pass their traits to the next generation by creating new individuals through **Reproduction**. They then "die" and are replaced by the next generation. This mimics the natural world, but unlike in the natural world, the entire generation is replaced by the next one all at once in GAs. This makes it simpler to track changes in Population Fitness generation-by-generation.
 
 > In some GA setups, it is also possible for certain high-fitness individuals to be kept "alive" in the next generation as survivors.
 
@@ -81,7 +81,7 @@ The **Evolution Sandbox** is set up in the following way.
 
 ## Goal
 
-The primary goal of the sandbox is to evaluate various strategies of partitioning and controlling reproduction cycles of a population to optimize for maximum overall population fitness on multiple specialized tasks over hundreds to thousands of iterations, given a fixed set of underlying rules for task assignment, selection and reproduction.
+The primary goal of the sandbox is to evaluate various strategies of partitioning and controlling reproduction cycles of a population to optimize for maximum overall Population Fitness on multiple specialized tasks over hundreds to thousands of iterations, given a fixed set of underlying rules for task assignment, selection and reproduction.
 
 The following are non-goals:
 * Creating an accurate simulation of real-world scenarios.
@@ -110,7 +110,7 @@ The underlying genetic algorithm in the Evolution Sandbox is set up with the fol
 
 Additionally, we represent:
 * `v(i, g)` as the value of gene `g` for individual `i`, between `0` and `1`.
-* `f(i, t)` as the fitness of individual `i` on task `t`, between `0` and `1`.
+* `f(i, t)` as the fitness score of individual `i` on task `t`, between `0` and `1`.
 
 ### Simplification of parameters
 
@@ -131,11 +131,11 @@ This makes it easy to track the performance of the population on individual task
 We assume that:
 
 * There are as many tasks as there are genes in the population's genome. In other words, `G` = `T`.
-* The value of each gene of an individual independently and directly represents the individual's fitness in performing the respective task. In other words, `v(i, g) = f(i, t)`
+* The value of each gene of an individual independently and directly represents the individual's fitness score in performing the respective task. In other words, `v(i, g) = f(i, t)`
 
 As a result of this simplification, the genotype of an individual directly translates to the combined impact of its phenotype on the performance of the corresponding tasks.
 
-> It may seem like a gross oversimplification, but it does not impact the quantitative analysis of higher-level strategies. This is because fitness on a task is a function of the traits in the phenotype, each of which is a function of the genes in the genotype. We are simply replacing both of these mappings with identity functions. In other words, we are directly simulating the fitness instead of the constituent phenotypes and genotypes that produce that fitness.
+> It may seem like a gross oversimplification, but it does not impact the quantitative analysis of higher-level strategies. This is because fitness score on a task is a function of the traits in the phenotype, each of which is a function of the genes in the genotype. We are simply replacing both of these mappings with identity functions. In other words, we are directly simulating the fitness score instead of the constituent phenotypes and genotypes that produce that fitness score.
 >
 > Simulating each of these individually only complicates our computations without adding value to the higher-level comparison we want to do on our evolution strategies.
 
@@ -151,7 +151,7 @@ The priority of each task `t` is represented as: `p(t)`, which is between `1` an
 
 Tasks are filled greedily and in order of priority by the best available individuals for each task.
 
-> This implies that only the task with the highest priority is guaranteed to get the most qualified individuals assigned to it. An individual who might have the highest fitness for task priority 2 might be assigned to task priority 1 if it is among the individuals with the highest fitness for task priority 1.
+> This implies that only the task with the highest priority is guaranteed to get the most qualified individuals assigned to it. An individual who might have the highest fitness score for task priority 2 might be assigned to task priority 1 if it is among the individuals with the highest fitness score for task priority 1.
 >
 > The lowest priority task always gets the leftover individuals assigned to it after all other `T - 1` tasks have been assigned.
 
@@ -173,9 +173,11 @@ Once individual pairs have been selected, each of the `N` pairs produces one ind
 
 #### Crossover
 
-During crossover, each value for each gene for the new individual `v(i, g)` is picked from all values between the respective values of the same genes in its parents (`v(p1, g)` and `v(p2, g)`), with probability defined by a PDF with parameters: `beta(B, B)`.
+During crossover, each value for each gene for the new individual `v(i, g)` is sampled from all values between the respective values of the same genes in its parents (`v(p1, g)` and `v(p2, g)`), with probability defined by a PDF with parameters: `beta(B, B)`.
 
 > This gives a high chance for the new value to be the same as one of the parents' values while also allowing for "nudge" style mutations that shift the value slightly towards the other parent. This also slightly compensates for the Simplification of Individual Performance we made earlier by simulating some of the complexity of genotype to phenotype to fitness score mappings.
+>
+> This crossover technique is also known as Blended Crossover.
 
 #### Mutation
 
@@ -191,8 +193,8 @@ With probability `M`, each gene value, after it is picked from crossover, can be
 
 The creation of a new generation marks the end of the previous iteration and the beginning of the next iteration. At the end of each iteration `j`, we record:
 
-* **Population fitness:** The average fitness across all individuals in the population: `F(j)`
-* **Task fitness:** For each task `t`, the average fitness for all individuals that were assigned task `t`: `Ft(t, j)`
+* **Population Fitness:** The average fitness score across all individuals in the population: `F(j)`
+* **Task Fitness:** For each task `t`, the average fitness score for all individuals that were assigned task `t`: `Ft(t, j)`
 
 ---
 
@@ -207,7 +209,7 @@ Below is a typical population with `N = 40` individuals and `T = 4` tasks, with 
 
   > * Tasks are ordered by priority on the vertical axis, i.e., `p(1) = 1, p(2) = 2, p(3) = 3, p(4) = 4`.
   > * Each individual `i` is represented by a vertical slice of 4 genes with each value corresponding to `v(i, g)` or `f(i, t)`.
-  > * The scale on the right shows the color assigned to the gene values. Brighter colors represent higher activation for the gene (or higher fitness for the corresponding task) closer to `1`. Dimmer colors represent lower values closer to `0`.
+  > * The scale on the right shows the color assigned to the gene values. Brighter colors represent higher activation for the gene (or higher fitness scores for the corresponding task) closer to `1`. Dimmer colors represent lower values closer to `0`.
   > * The task assigned to each individual (`a(i)`) is shown as a red bounding box around the individual's respective gene for that task.
 </details>
 
@@ -217,7 +219,7 @@ Below is a typical population with `N = 40` individuals and `T = 4` tasks, with 
 
 ### Observations
 
-* The overall population fitness is `F(0) = 0.75`.
+* The overall Population Fitness is `F(0) = 0.75`.
 * The task with highest priority (`t = 1`) has the most competent individuals greedily assigned to it.
 * As a result of priority-based greedy assignment, some individuals may not be assigned to their strongest task:
   * Individual `i = 18` is assigned task `1` (`a(18) = 1`) even though its strongest gene is for `t = 2`.
@@ -241,6 +243,6 @@ While we will briefly experiment with other assignment strategies in the accompa
 
 > [!TIP]
 >
-> Head over to the [[report | Optimized Productivity in populations with specialized labor]] for experiments and results in optimizing long-term population fitness using the Evolution Sandbox. 
+> Head over to the [[report | Optimized Productivity in populations with specialized labor]] for experiments and results in optimizing long-term Population Fitness using the Evolution Sandbox. 
 
 ---

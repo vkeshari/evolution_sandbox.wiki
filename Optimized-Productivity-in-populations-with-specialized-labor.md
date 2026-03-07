@@ -18,7 +18,7 @@
 
 Below is a typical population with `N = 40` individuals and `T = 4` tasks, with `10` individuals assigned to each task.
 
-> It is recommended to familiarize yourself with this represenation as we will see it frequently in the following sections.
+> It is recommended to familiarize yourself with this representation as we will see it frequently in the following sections.
 
 <details><summary> About this Figure </summary><br>
 
@@ -26,7 +26,7 @@ Below is a typical population with `N = 40` individuals and `T = 4` tasks, with 
   * On the vertical axis are genes (or tasks corresponding to each gene). There is one row for each gene / task.
 
   > * Each individual `i` is represented by a vertical slice of 4 genes with each value corresponding to `v(i, g)` or `f(i, t)`.
-  > * The scale on the right shows the color assigned to the gene values. Brighter colors represent higher activation for the gene (or higher fitness for the corresponding task) closer to `1`. Dimmer colors represent lower values closer to `0`.
+  > * The scale on the right shows the color assigned to the gene values. Brighter colors represent higher activation for the gene (or higher fitness scores for the corresponding task) closer to `1`. Dimmer colors represent lower values closer to `0`.
   > * The task assigned to each individual (`a(i)`) is shown as a red bounding box around the individual's respective gene for that task.
   > * If tasks have priorities, they are ordered by priority on the vertical axis, i.e., `p(1) = 1, p(2) = 2, p(3) = 3`, and so on, with `1` as the highest priority.
   > * Parameters **Evolution Strategy**, **Random Assignment Priorities** and **Random Assignment Sizes** will be introduced in later sections.
@@ -41,7 +41,7 @@ Below is a typical population with `N = 40` individuals and `T = 4` tasks, with 
 
 ## Single-task Evolution
 
-In the case of a single task, assignment is trivial: All individuals are assigned the same one task. Below is the result of evolution
+In the case of a single task, assignment is trivial: All individuals are assigned the same one task. Below is the result of evolution.
 
 **Population Parameters:**
 
@@ -91,7 +91,7 @@ For the baseline result, tasks are assigned at random.
 
 ### Results
 
-<details><summary> Muti-task Evolution with Random Assignment </summary><br>
+<details><summary> Multi-task Evolution with Random Assignment </summary><br>
 
   * <details><summary> Generation: 0 </summary><br>
       <img src="images/population/assignmentcompare/random/NO_RESTRICTIONS_False_False_p40_a4_g4_i0.png" width = "100%">
@@ -124,7 +124,7 @@ Tasks have priorities and are assigned in order of priority with the best availa
 
 ### Results
 
-<details><summary> Muti-task Evolution with Greedy Priority-based Assignment </summary><br>
+<details><summary> Multi-task Evolution with Greedy Priority-based Assignment </summary><br>
 
   * <details><summary> Generation: 0 </summary><br>
       <img src="images/population/assignmentcompare/priority/NO_RESTRICTIONS_False_False_p40_a4_g4_i0.png" width = "100%">
@@ -163,7 +163,7 @@ For completeness, let us also look at a third assignment strategy that models in
 
 ### Results
 
-<details><summary> Muti-task Evolution with Assignment Matching </summary><br>
+<details><summary> Multi-task Evolution with Assignment Matching </summary><br>
 
   * <details><summary> Generation: 0 </summary><br>
       <img src="images/population/assignmentcompare/matching/NO_RESTRICTIONS_False_False_p40_a4_g4_i0.png" width = "100%">
@@ -213,7 +213,7 @@ The below results are similar to those in the Greedy Priority-based Assignment s
 
 ### Results
 
-<details><summary> Muti-task Evolution with No Restrictions </summary><br>
+<details><summary> Multi-task Evolution with No Restrictions </summary><br>
 
   * <details><summary> Generation: 0 </summary><br>
       <img src="images/population/evolutioncompare/basic/NO_RESTRICTIONS_False_False_p40_a4_g4_i0.png" width = "100%">
@@ -236,7 +236,7 @@ The below results are similar to those in the Greedy Priority-based Assignment s
 
 ## Artificial Niches
 
-A common approach to fitness optmization in GAs is to partition the population into as many groups as there are tasks.
+A common approach to fitness optimization in GAs is to partition the population into as many groups as there are tasks.
 
 Groups are numbered `1` to `T - 1`.
 
@@ -249,7 +249,7 @@ Individuals whose group `r(i)` is `r(i) = t`:
 
 > * `EVOLUTION_STRATEGY = ALL_RESTRICTIONS`
 
-In this way, individuals in group `r` can optimize their fitness for the specific task `r` in isolation.
+In this way, individuals in group `r` can optimize their fitness scores for the specific task `r` in isolation.
 
 > This is how natural evolution works, e.g., in the widely studied case of finches on the Galapagos Islands. The natural division of individuals into groups lets them optimize for survival in their respective niches.
 >
@@ -257,7 +257,7 @@ In this way, individuals in group `r` can optimize their fitness for the specifi
 
 ### Results
 
-<details><summary> Muti-task Evolution with Artificial Niches </summary><br>
+<details><summary> Multi-task Evolution with Artificial Niches </summary><br>
 
   * <details><summary> Generation: 0 </summary><br>
       <img src="images/population/evolutioncompare/basic/ALL_RESTRICTIONS_False_False_p40_a4_g4_i0.png" width = "100%">
@@ -311,7 +311,7 @@ Let us now look at results with these new evolution strategies.
 
 ### Results
 
-<details><summary> Muti-task Evolution with Group-Crossover </summary><br>
+<details><summary> Multi-task Evolution with Group-Crossover </summary><br>
 
   * <details><summary> Generation: 0 </summary><br>
       <img src="images/population/evolutioncompare/basic/CROSSOVER_BY_GROUP_ONLY_False_False_p40_a4_g4_i0.png" width = "100%">
@@ -331,7 +331,7 @@ Let us now look at results with these new evolution strategies.
   * `F(10) = 0.85`
   * `F(100) = 0.93`
   * The overall Population Fitness plateaus at around `F(100+) = 0.98`.
-* While the overall population fitness achieves a higher value long-term, it is noted that it takes relatively more iterations to get to the same value as strategy `ALL_RESTRICTIONS`.
+* While the overall Population Fitness achieves a higher value long-term, it is noted that it takes relatively more iterations to get to the same value as strategy `ALL_RESTRICTIONS`.
 
 * It can also be seen that individuals in each group have implicitly developed a specialization in one of the tasks.
 
@@ -353,7 +353,7 @@ Let us now look at results with these new evolution strategies.
 
 ### Results
 
-<details><summary> Muti-task Evolution with Assignment-Crossover </summary><br>
+<details><summary> Multi-task Evolution with Assignment-Crossover </summary><br>
 
   * <details><summary> Generation: 0 </summary><br>
       <img src="images/population/evolutioncompare/basic/CROSSOVER_BY_ASSIGNMENT_ONLY_False_False_p40_a4_g4_i0.png" width = "100%">
@@ -383,13 +383,13 @@ Let us now look at results with these new evolution strategies.
 
 It can be inferred from these results that the evolution strategy `ALL_RESTRICTIONS` is not only overly-restrictive, it is also suboptimal compared to both of the less-restrictive strategies we have evaluated above.
 
-**In other words, creation of artificial niches is not an optimal soultion to the multi-task fitness optimization problem.**
+**In other words, creation of artificial niches is not an optimal solution to the multi-task fitness optimization problem.**
 
 ---
 
 # Long-Term Comparison of Evolution Strategies
 
-In the above experiments, population size, number of tasks and number of iterations were all kept small to visually demostrate differences in evolution strategies. Now, these evolution strategies can be compared on larger populations, more tasks and for many more iterations.
+In the above experiments, population size, number of tasks and number of iterations were all kept small to visually demonstrate differences in evolution strategies. Now, these evolution strategies can be compared on larger populations, more tasks and for many more iterations.
 
 In this section, we will use the following parameters in each simulation:
  
@@ -412,9 +412,9 @@ In this section, we will use the following parameters in each simulation:
 
 ## Fitness Optimization Representation
 
-Below is the result of running evolution `100` times for `1000` iterations on a population with `N = 200` individuals and `T = 10` tasks, with `20` individuals assigned to each task. All four evolution strategies are shown together for comparison of population fitness over time.
+Below is the result of running evolution `100` times for `1000` iterations on a population with `N = 200` individuals and `T = 10` tasks, with `20` individuals assigned to each task. All four evolution strategies are shown together for comparison of Population Fitness over time.
 
-> It is recommended to familiarize yourself with this represenation as we will see it frequently in the following sections.
+> It is recommended to familiarize yourself with this representation as we will see it frequently in the following sections.
 
 <details><summary> About this Figure </summary><br>
 
@@ -424,9 +424,9 @@ Below is the result of running evolution `100` times for `1000` iterations on a 
     * While only `500` iterations are shown for ease of visualization, the simulation is run for a total of `1000` iterations.
   
   * The vertical axis is split into two graphs.
-    * The upper graph shows overall population fitness (`F`) after each iteration.
+    * The upper graph shows overall Population Fitness (`F`) after each iteration.
       * **Aggregation:** The `F` values after each iteration are averaged over `100` simulation runs.
-    * The lower graph shows the number of iterations it takes for each evolution strategy to first reach overall population fitness values `F = 0.80`, `F = 0.90` and `F = 0.95`.
+    * The lower graph shows the number of iterations it takes for each evolution strategy to first reach overall Population Fitness values `F = 0.80`, `F = 0.90` and `F = 0.95`.
       * **Aggregation:** The number of iterations is the median value among `100` simulation runs.
 
   > * The "key" `EvolutionStrategy` indicates that the four lines in the upper graph and four bars in the lower graph are for different evolution strategies, as shown in the legend.
@@ -506,15 +506,15 @@ In every new generation, the number of individuals required for each task is ran
 
 There is a big difference in performance for all non-trivial evolution strategies.
 * `NO_RESTRICTIONS` is notably unaffected by this randomization.
-* All other evolution strategies see large drops in long-term population fitness:
+* All other evolution strategies see large drops in long-term Population Fitness:
   * `ALL_RESTRICTIONS` drops to `F = 0.82`.
   * `CROSSOVER_BY_ASSIGNMENT_ONLY` drops to `F = 0.86`.
   * `CROSSOVER_BY_GROUP_ONLY` drops to `F = 0.90`.
 * Similarly all other evolution strategies also take longer to first get to `F = 0.90`, and none of them ever reach `F = 0.95`.
   * `CROSSOVER_BY_ASSIGNMENT_ONLY` continues to optimize the fastest.
-  * `CROSSOVER_BY_GROUP_ONLY` now optimizes faster than `ALL_RESTRICTIONS`, and reaches the highest long-term population fitness too.
+  * `CROSSOVER_BY_GROUP_ONLY` now optimizes faster than `ALL_RESTRICTIONS`, and reaches the highest long-term Population Fitness too.
 
-Therefore, randomizing task sizes has a big effect not only on the long-term population fitness of all non-trivial evolution strategies, with no strategy exceeding `F = 0.90`, but also changes the ordering of strategies so that `CROSSOVER_BY_GROUP_ONLY` produces the best results long-term.
+Therefore, randomizing task sizes has a big effect not only on the long-term Population Fitness of all non-trivial evolution strategies, with no strategy exceeding `F = 0.90`, but also changes the ordering of strategies so that `CROSSOVER_BY_GROUP_ONLY` produces the best results long-term.
 
 ## Both Task Randomizations Together
 
@@ -543,7 +543,7 @@ As expected, there is a drop in performance for all evolution strategies.
 >   * This is also expected, as the individuals in each group are isolated into niches and can only work on the task assigned to their group, making priorities redundant.
 
 The more interesting results are seen in the less-restrictive evolution strategies introduced in this report:
-* `CROSSOVER_BY_ASSIGNMENT_ONLY` shows a further drop in performance, matching that of `ALL_RESTRICTIONS` long-term. However, it continues to be the fastest to initial optmization (up to iteration ~5).
+* `CROSSOVER_BY_ASSIGNMENT_ONLY` shows a further drop in performance, matching that of `ALL_RESTRICTIONS` long-term. However, it continues to be the fastest to initial optimization (up to iteration ~5).
 * `CROSSOVER_BY_GROUP_ONLY` emerges as the most resilient strategy, outperforming all others in long-term optimization. It is only outperformed by `CROSSOVER_BY_ASSIGNMENT_ONLY` in initial optimization speed.
 
 ## A Closer Look
@@ -625,7 +625,7 @@ How does changing population size and number of tasks affect each evolution stra
 
 ### Results
 
-> Note that darker colors represent higher fitness.
+> Note that darker colors represent higher Population Fitness.
 
 <details><summary> ALL_RESTRICTIONS </summary><br>
 
@@ -728,7 +728,7 @@ This unique experiment will be run with the following parameters:
 
 ### Results
 
-> Note that darker colors represent higher fitness.
+> Note that darker colors represent higher Population Fitness.
 
 <details><summary> No Task Randomization </summary><br>
   <img src="images/tuning/gt/False_False_p600_i100_r10.png" width = "100%">
