@@ -624,54 +624,50 @@ How does changing population size and number of tasks affect each evolution stra
 
 > Note that darker colors represent higher fitness.
 
-<details><summary> No Task Randomization </summary><br>
+<details><summary> ALL_RESTRICTIONS </summary><br>
 
-  * <details><summary> ALL_RESTRICTIONS </summary><br>
+  * <details><summary> No Task Randomization </summary><br>
       <img src="images/tuning/pt/ALL_RESTRICTIONS_False_False_i100_r10.png" width = "100%">
     </details>
-  * <details><summary> CROSSOVER_BY_ASSIGNMENT_ONLY </summary><br>
-      <img src="images/tuning/pt/CROSSOVER_BY_ASSIGNMENT_ONLY_False_False_i100_r10.png" width = "100%">
-    </details>
-  * <details><summary> CROSSOVER_BY_GROUP_ONLY </summary><br>
-      <img src="images/tuning/pt/CROSSOVER_BY_GROUP_ONLY_False_False_i100_r10.png" width = "100%">
-    </details>
-</details>
-
-<details><summary> Random Task Priorities </summary><br>
-
-  * <details><summary> ALL_RESTRICTIONS </summary><br>
+  * <details><summary> Random Task Priorities </summary><br>
       <img src="images/tuning/pt/ALL_RESTRICTIONS_True_False_i100_r10.png" width = "100%">
     </details>
-  * <details><summary> CROSSOVER_BY_ASSIGNMENT_ONLY </summary><br>
-      <img src="images/tuning/pt/CROSSOVER_BY_ASSIGNMENT_ONLY_True_False_i100_r10.png" width = "100%">
-    </details>
-  * <details><summary> CROSSOVER_BY_GROUP_ONLY </summary><br>
-      <img src="images/tuning/pt/CROSSOVER_BY_GROUP_ONLY_True_False_i100_r10.png" width = "100%">
-    </details>
-</details>
-
-<details><summary> Random Task Sizes </summary><br>
-
-  * <details><summary> ALL_RESTRICTIONS </summary><br>
+  * <details><summary> Random Task Sizes </summary><br>
       <img src="images/tuning/pt/ALL_RESTRICTIONS_False_True_i100_r10.png" width = "100%">
     </details>
-  * <details><summary> CROSSOVER_BY_ASSIGNMENT_ONLY </summary><br>
-      <img src="images/tuning/pt/CROSSOVER_BY_ASSIGNMENT_ONLY_False_True_i100_r10.png" width = "100%">
-    </details>
-  * <details><summary> CROSSOVER_BY_GROUP_ONLY </summary><br>
-      <img src="images/tuning/pt/CROSSOVER_BY_GROUP_ONLY_False_True_i100_r10.png" width = "100%">
+  * <details><summary> Random Task Priorities and Sizes </summary><br>
+      <img src="images/tuning/pt/ALL_RESTRICTIONS_True_True_i100_r10.png" width = "100%">
     </details>
 </details>
 
-<details><summary> Random Task Priorities and Sizes </summary><br>
+<details><summary> CROSSOVER_BY_ASSIGNMENT_ONLY </summary><br>
 
-  * <details><summary> ALL_RESTRICTIONS </summary><br>
-      <img src="images/tuning/pt/ALL_RESTRICTIONS_True_True_i100_r10.png" width = "100%">
+  * <details><summary> No Task Randomization </summary><br>
+      <img src="images/tuning/pt/CROSSOVER_BY_ASSIGNMENT_ONLY_False_False_i100_r10.png" width = "100%">
     </details>
-  * <details><summary> CROSSOVER_BY_ASSIGNMENT_ONLY </summary><br>
+  * <details><summary> Random Task Priorities </summary><br>
+      <img src="images/tuning/pt/CROSSOVER_BY_ASSIGNMENT_ONLY_True_False_i100_r10.png" width = "100%">
+    </details>
+  * <details><summary> Random Task Sizes </summary><br>
+      <img src="images/tuning/pt/CROSSOVER_BY_ASSIGNMENT_ONLY_False_True_i100_r10.png" width = "100%">
+    </details>
+  * <details><summary> Random Task Priorities and Sizes </summary><br>
       <img src="images/tuning/pt/CROSSOVER_BY_ASSIGNMENT_ONLY_True_True_i100_r10.png" width = "100%">
     </details>
-  * <details><summary> CROSSOVER_BY_GROUP_ONLY </summary><br>
+</details>
+
+<details><summary> CROSSOVER_BY_GROUP_ONLY </summary><br>
+
+  * <details><summary> No Task Randomization </summary><br>
+      <img src="images/tuning/pt/CROSSOVER_BY_GROUP_ONLY_False_False_i100_r10.png" width = "100%">
+    </details>
+  * <details><summary> Random Task Priorities </summary><br>
+      <img src="images/tuning/pt/CROSSOVER_BY_GROUP_ONLY_True_False_i100_r10.png" width = "100%">
+    </details>
+  * <details><summary> Random Task Sizes </summary><br>
+      <img src="images/tuning/pt/CROSSOVER_BY_GROUP_ONLY_False_True_i100_r10.png" width = "100%">
+    </details>
+  * <details><summary> Random Task Priorities and Sizes </summary><br>
       <img src="images/tuning/pt/CROSSOVER_BY_GROUP_ONLY_True_True_i100_r10.png" width = "100%">
     </details>
 </details>
@@ -693,7 +689,7 @@ How does changing population size and number of tasks affect each evolution stra
     * Larger populations show better performance for the same `N / T` ratio, similar to `CROSSOVER_BY_ASSIGNMENT_ONLY`.
     * A very interesting pattern appears when the `N / T` ratio changes: Performance is higher for both small and large `N / T` ratios, with a drop in performance for in-between values. This pattern becomes more prominent when task priorities are also randomized.
 
-    > It is not understood why this pattern exists.
+      > It is not understood why this pattern is observed.
 
 ## Number of Tasks vs Number of Groups
 
