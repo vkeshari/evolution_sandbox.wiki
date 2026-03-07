@@ -589,7 +589,113 @@ In particular we note that:
 * `CROSSOVER_BY_ASSIGNMENT_ONLY` optimizes quickly regardless of randomization, with varying results in long-term optimization.
 * `CROSSOVER_BY_GROUP_ONLY` optimizes better long-term, with only the speed of optimization affected by randomization.
 
-## How many Groups?
+---
+
+# Population and Task Sizes
+
+In this section, the performance of non-trivial evolution strategies will be evaulated on varying population sizes, number of tasks and group sizes.
+
+> By definition, `NO_RESTRICTIONS` cannot be optimized for these parameters as it does not divide the population into groups nor impose any restrictions on reproduction.
+
+## Population Size vs Number of Tasks
+
+How does changing population size and number of tasks affect each evolution strategy? 
+
+**Population Parameters:**
+
+> Format: `MIN : STEP : MAX`
+>
+> * `N = 100 : 100 : 600`
+> * `T = 10 : 5 : 60`
+>
+> Only combinations where `N % T = 0` are valid.
+
+**Evolution Parameters:**
+
+> * `ASSIGNMENT_STRATEGY = ASSIGNMENT_PRIORITY`
+> * Number of iterations: `100`
+
+**Aggregation Parameters**
+
+> * Number of simulation runs = `10`
+> * `FITNESS_AGGREGATION_TYPE = AVERAGE`
+
+### Results
+
+> Note that darker colors represent higher fitness.
+
+<details><summary> No Task Randomization </summary><br>
+
+  * <details><summary> ALL_RESTRICTIONS </summary><br>
+      <img src="images/fitness/tuning/pt/ALL_RESTRICTIONS_False_False_i100_r10.png" width = "100%">
+    </details>
+  * <details><summary> CROSSOVER_BY_ASSIGNMENT_ONLY </summary><br>
+      <img src="images/fitness/tuning/pt/CROSSOVER_BY_ASSIGNMENT_ONLY_False_False_i100_r10.png" width = "100%">
+    </details>
+  * <details><summary> CROSSOVER_BY_GROUP_ONLY </summary><br>
+      <img src="images/fitness/tuning/pt/CROSSOVER_BY_GROUP_ONLY_False_False_i100_r10.png" width = "100%">
+    </details>
+</details>
+
+<details><summary> Random Task Priorities </summary><br>
+
+  * <details><summary> ALL_RESTRICTIONS </summary><br>
+      <img src="images/fitness/tuning/pt/ALL_RESTRICTIONS_True_False_i100_r10.png" width = "100%">
+    </details>
+  * <details><summary> CROSSOVER_BY_ASSIGNMENT_ONLY </summary><br>
+      <img src="images/fitness/tuning/pt/CROSSOVER_BY_ASSIGNMENT_ONLY_True_False_i100_r10.png" width = "100%">
+    </details>
+  * <details><summary> CROSSOVER_BY_GROUP_ONLY </summary><br>
+      <img src="images/fitness/tuning/pt/CROSSOVER_BY_GROUP_ONLY_True_False_i100_r10.png" width = "100%">
+    </details>
+</details>
+
+<details><summary> Random Task Sizes </summary><br>
+
+  * <details><summary> ALL_RESTRICTIONS </summary><br>
+      <img src="images/fitness/tuning/pt/ALL_RESTRICTIONS_False_True_i100_r10.png" width = "100%">
+    </details>
+  * <details><summary> CROSSOVER_BY_ASSIGNMENT_ONLY </summary><br>
+      <img src="images/fitness/tuning/pt/CROSSOVER_BY_ASSIGNMENT_ONLY_False_True_i100_r10.png" width = "100%">
+    </details>
+  * <details><summary> CROSSOVER_BY_GROUP_ONLY </summary><br>
+      <img src="images/fitness/tuning/pt/CROSSOVER_BY_GROUP_ONLY_False_True_i100_r10.png" width = "100%">
+    </details>
+</details>
+
+<details><summary> Random Task Priorities and Sizes </summary><br>
+
+  * <details><summary> ALL_RESTRICTIONS </summary><br>
+      <img src="images/fitness/tuning/pt/ALL_RESTRICTIONS_True_True_i100_r10.png" width = "100%">
+    </details>
+  * <details><summary> CROSSOVER_BY_ASSIGNMENT_ONLY </summary><br>
+      <img src="images/fitness/tuning/pt/CROSSOVER_BY_ASSIGNMENT_ONLY_True_True_i100_r10.png" width = "100%">
+    </details>
+  * <details><summary> CROSSOVER_BY_GROUP_ONLY </summary><br>
+      <img src="images/fitness/tuning/pt/CROSSOVER_BY_GROUP_ONLY_True_True_i100_r10.png" width = "100%">
+    </details>
+</details>
+
+### Observations
+
+* `ALL_RESTRICTIONS`
+  * A smaller number of tasks for a larger population (larger `N / T` ratios) produces better results. In other words, the larger the niches, the better the results.
+  * When task sizes are randomized, performance drops significantly for smaller niches whereas larger niches have a smaller drop.
+* `CROSSOVER_BY_ASSIGNMENT_ONLY`
+  * Performance is consistently excellent if task sizes are not randomized.
+  * If task priorities are randomized, a small drop in performance can be seen as the population size gets larger, even for the same `N / T` ratio.
+  * If task sizes are randomized, and especially if task priorities are also randomized, performance drops significantly.
+    * The more the number of tasks (lower `N / T` ratios), the more the performance drops.
+    * Interestingly, larger populations see lower drops in performance for the same `N / T` ratios.
+* `CROSSOVER_BY_GROUP_ONLY`
+  * If task sizes are not randomized, performance stays consistent, with small drops for smaller `N / T` ratios.
+  * If task sizes are randomized:
+    * Larger populations show better performance for the same `N / T` ratio, similar to `CROSSOVER_BY_ASSIGNMENT_ONLY`.
+    * A very interesting pattern appears when the `N / T` ratio changes: Performance is higher for both small and large `N / T` ratios, with a drop in performance for in-between values. This pattern becomes more prominent when task priorities are also randomized.
+
+    > It is not understood why this pattern exists.
+
+## Number of Tasks vs Number of Groups
 
 So far, all non-trivial evolution strategies have divided the population into as many groups as number of tasks, but with evolution strategy `CROSSOVER_BY_GROUP_ONLY`, there is an additional parameter for optimization: Number of groups to divide the population into.
 
@@ -599,24 +705,41 @@ So far, all non-trivial evolution strategies have divided the population into as
 
 This unique experiment will be run with the following parameters:
 
- 
 **Population Parameters:**
 
-> * `N = ?`
-> * `T = ?`
+> * `N = 600`
+>
+> Format: `MIN : STEP : MAX`
+>
+> * `T = 10 : 5 : 60`
+> * `T' = 10 : 5 : 60` (number of groups)
+>
+> Only combinations where `N % T = 0` and `N % T' = 0` are valid.
 
 **Evolution Parameters:**
 
 > * `EVOLUTION_STRATEGY = CROSSOVER_BY_GROUP_ONLY`
 > * `ASSIGNMENT_STRATEGY = ASSIGNMENT_PRIORITY`
-> * Number of iterations: `?`
+> * Number of iterations: `100`
 
 **Aggregation Parameters**
 
-> * Number of simulation runs = `100`
+> * Number of simulation runs = `10`
 > * `FITNESS_AGGREGATION_TYPE = AVERAGE`
 
-(TODO)
+### Results
+
+> Note that darker colors represent higher fitness.
+
+**No Task Randomization**
+
+**Random Task Priorities**
+
+**Random Task Sizes**
+
+**Random Task Priorities and Sizes**
+
+### Observations
 
 ---
 
