@@ -627,52 +627,52 @@ How does changing population size and number of tasks affect each evolution stra
 <details><summary> No Task Randomization </summary><br>
 
   * <details><summary> ALL_RESTRICTIONS </summary><br>
-      <img src="images/fitness/tuning/pt/ALL_RESTRICTIONS_False_False_i100_r10.png" width = "100%">
+      <img src="images/tuning/pt/ALL_RESTRICTIONS_False_False_i100_r10.png" width = "100%">
     </details>
   * <details><summary> CROSSOVER_BY_ASSIGNMENT_ONLY </summary><br>
-      <img src="images/fitness/tuning/pt/CROSSOVER_BY_ASSIGNMENT_ONLY_False_False_i100_r10.png" width = "100%">
+      <img src="images/tuning/pt/CROSSOVER_BY_ASSIGNMENT_ONLY_False_False_i100_r10.png" width = "100%">
     </details>
   * <details><summary> CROSSOVER_BY_GROUP_ONLY </summary><br>
-      <img src="images/fitness/tuning/pt/CROSSOVER_BY_GROUP_ONLY_False_False_i100_r10.png" width = "100%">
+      <img src="images/tuning/pt/CROSSOVER_BY_GROUP_ONLY_False_False_i100_r10.png" width = "100%">
     </details>
 </details>
 
 <details><summary> Random Task Priorities </summary><br>
 
   * <details><summary> ALL_RESTRICTIONS </summary><br>
-      <img src="images/fitness/tuning/pt/ALL_RESTRICTIONS_True_False_i100_r10.png" width = "100%">
+      <img src="images/tuning/pt/ALL_RESTRICTIONS_True_False_i100_r10.png" width = "100%">
     </details>
   * <details><summary> CROSSOVER_BY_ASSIGNMENT_ONLY </summary><br>
-      <img src="images/fitness/tuning/pt/CROSSOVER_BY_ASSIGNMENT_ONLY_True_False_i100_r10.png" width = "100%">
+      <img src="images/tuning/pt/CROSSOVER_BY_ASSIGNMENT_ONLY_True_False_i100_r10.png" width = "100%">
     </details>
   * <details><summary> CROSSOVER_BY_GROUP_ONLY </summary><br>
-      <img src="images/fitness/tuning/pt/CROSSOVER_BY_GROUP_ONLY_True_False_i100_r10.png" width = "100%">
+      <img src="images/tuning/pt/CROSSOVER_BY_GROUP_ONLY_True_False_i100_r10.png" width = "100%">
     </details>
 </details>
 
 <details><summary> Random Task Sizes </summary><br>
 
   * <details><summary> ALL_RESTRICTIONS </summary><br>
-      <img src="images/fitness/tuning/pt/ALL_RESTRICTIONS_False_True_i100_r10.png" width = "100%">
+      <img src="images/tuning/pt/ALL_RESTRICTIONS_False_True_i100_r10.png" width = "100%">
     </details>
   * <details><summary> CROSSOVER_BY_ASSIGNMENT_ONLY </summary><br>
-      <img src="images/fitness/tuning/pt/CROSSOVER_BY_ASSIGNMENT_ONLY_False_True_i100_r10.png" width = "100%">
+      <img src="images/tuning/pt/CROSSOVER_BY_ASSIGNMENT_ONLY_False_True_i100_r10.png" width = "100%">
     </details>
   * <details><summary> CROSSOVER_BY_GROUP_ONLY </summary><br>
-      <img src="images/fitness/tuning/pt/CROSSOVER_BY_GROUP_ONLY_False_True_i100_r10.png" width = "100%">
+      <img src="images/tuning/pt/CROSSOVER_BY_GROUP_ONLY_False_True_i100_r10.png" width = "100%">
     </details>
 </details>
 
 <details><summary> Random Task Priorities and Sizes </summary><br>
 
   * <details><summary> ALL_RESTRICTIONS </summary><br>
-      <img src="images/fitness/tuning/pt/ALL_RESTRICTIONS_True_True_i100_r10.png" width = "100%">
+      <img src="images/tuning/pt/ALL_RESTRICTIONS_True_True_i100_r10.png" width = "100%">
     </details>
   * <details><summary> CROSSOVER_BY_ASSIGNMENT_ONLY </summary><br>
-      <img src="images/fitness/tuning/pt/CROSSOVER_BY_ASSIGNMENT_ONLY_True_True_i100_r10.png" width = "100%">
+      <img src="images/tuning/pt/CROSSOVER_BY_ASSIGNMENT_ONLY_True_True_i100_r10.png" width = "100%">
     </details>
   * <details><summary> CROSSOVER_BY_GROUP_ONLY </summary><br>
-      <img src="images/fitness/tuning/pt/CROSSOVER_BY_GROUP_ONLY_True_True_i100_r10.png" width = "100%">
+      <img src="images/tuning/pt/CROSSOVER_BY_GROUP_ONLY_True_True_i100_r10.png" width = "100%">
     </details>
 </details>
 
