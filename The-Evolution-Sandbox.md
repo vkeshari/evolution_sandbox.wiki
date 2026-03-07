@@ -14,8 +14,8 @@ Combinations of one or more gene(s) define an individual's capabilities and beha
 > **Phenotypes in our examples**
 >
 > * For animals, the phenotypes are of the type: "size", "fur color", "friendliness", "predisposition to swim", etc. that together define their "breed".
-> * For Autonomous Robots, the phenotypes might be physical and behavioral characteristics of robots such as number of limbs, dimensions of limbs, centre of gravity, flexibility along each axis of rotation, propensity for risk-taking, etc.
-> * For Travel Agentic AI, the phenotypes might be characteristics about how it chooses flights, hotels, activities, etc.: "flights prioritizing budget or convenience", "distance of hotel from public transit", "vegan vs meat diet balance" or "daytime vs nighttime activities balance".
+> * For Autonomous Robots, the phenotypes might be physical and behavioral characteristics of robots such as number of limbs, dimensions of limbs, center of gravity, flexibility along each axis of rotation, propensity for risk-taking, etc.
+> * For Travel Agentic AI, the phenotypes might be characteristics about how it chooses flights, hotels, activities, etc.: "flights prioritizing budget or convenience", "distance of hotel from public transit", "vegan vs meat diet balance" or "balance between daytime and nighttime activities".
 
 ## Fitness
 
@@ -80,6 +80,8 @@ This is **Evolution**.
 The **Evolution Sandbox** is set up in the following way.
 
 ## Goal
+
+As demonstrated in the accompanying report, the overall Population Fitness decreases over time when genetic algorithms are used to evolve populations with task specialization. Therefore, there is a need to experiment with population-level strategies for improving and maintaining long-term Population Fitness.
 
 The primary goal of the sandbox is to evaluate various strategies of partitioning and controlling reproduction cycles of a population to optimize for maximum overall Population Fitness on multiple specialized tasks over hundreds to thousands of iterations, given a fixed set of underlying rules for task assignment, selection and reproduction.
 
@@ -207,7 +209,7 @@ Below is a typical population with `N = 40` individuals and `T = 4` tasks, with 
   * On the horizontal axis are individuals. There is one column for each individual in the population.
   * On the vertical axis are genes (or tasks corresponding to each gene). There is one row for each gene / task.
 
-  > * Tasks are ordered by priority on the vertical axis, i.e., `p(1) = 1, p(2) = 2, p(3) = 3, p(4) = 4`.
+  > * Tasks are ordered by priority on the vertical axis, i.e., `p(1) = 1, p(2) = 2, p(3) = 3, p(4) = 4`, with `1` as the highest priority.
   > * Each individual `i` is represented by a vertical slice of 4 genes with each value corresponding to `v(i, g)` or `f(i, t)`.
   > * The scale on the right shows the color assigned to the gene values. Brighter colors represent higher activation for the gene (or higher fitness scores for the corresponding task) closer to `1`. Dimmer colors represent lower values closer to `0`.
   > * The task assigned to each individual (`a(i)`) is shown as a red bounding box around the individual's respective gene for that task.
@@ -224,7 +226,7 @@ Below is a typical population with `N = 40` individuals and `T = 4` tasks, with 
 * As a result of priority-based greedy assignment, some individuals may not be assigned to their strongest task:
   * Individual `i = 18` is assigned task `1` (`a(18) = 1`) even though its strongest gene is for `t = 2`.
   * Individual `i = 33` is assigned task `1` (`a(33) = 1`), even though its strongest task is the lowest priority task `t = 4`.
-* The fitness scores for individuals like `i = 18` and `i = 33` above `v(18, 1)` and `v(33, 1)` respectively, instead of that of their strongest task.
+* The fitness scores for individuals like `i = 18` and `i = 33` above are `v(18, 1)` and `v(33, 1)` respectively, instead of that of their strongest task.
   * As a result of this, they will have a lower chance of survival in the next generation.
 
 ## Why Greedy Assignment based on Task Priorities?
@@ -235,7 +237,7 @@ It may seem like a suboptimal choice to use greedy assignment for tasks based on
 * **Autonomous Robots**: Tasks that involve survival will always be higher priority:
   * In the case of nuclear waste management, fixing fuel leaks or fighting fires.
   * In the case of interstellar travel, fixing hull breaches or damaged radiation shielding.
-* **Agentic AI**, recent retirees are the largest, highest spending and most picky group of travelers, whereas college-age backpackers are the lowest spending and least picky. A travel platform would prioritize the satisfaction of the former group vs the latter to maximize profit.
+* **Agentic AI**, recent retirees are the largest, highest-spending and most picky group of travelers, whereas college-age backpackers are the lowest spending and least picky. A travel platform would prioritize the satisfaction of the former group vs the latter to maximize profit.
 
 While we will briefly experiment with other assignment strategies in the accompanying report, greedy priority-based assignment works best for the purpose of our simulation.
 
@@ -243,6 +245,6 @@ While we will briefly experiment with other assignment strategies in the accompa
 
 > [!TIP]
 >
-> Head over to the [[report | Optimized Productivity in populations with specialized labor]] for experiments and results in optimizing long-term Population Fitness using the Evolution Sandbox. 
+> Head over to the [[report | Optimized Productivity in Populations with Specialized Labor]] for experiments and results in optimizing long-term Population Fitness using the Evolution Sandbox. 
 
 ---

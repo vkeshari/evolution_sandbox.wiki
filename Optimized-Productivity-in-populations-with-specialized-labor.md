@@ -20,6 +20,8 @@ Below is a typical population with `N = 40` individuals and `T = 4` tasks, with 
 
 > It is recommended to familiarize yourself with this representation as we will see it frequently in the following sections.
 
+> Note that this is the same representation that was introduced in the "Example Population" section of the overview wiki.
+
 <details><summary> About this Figure </summary><br>
 
   * On the horizontal axis are individuals. There is one column for each individual in the population.
@@ -89,7 +91,7 @@ For the baseline result, tasks are assigned at random.
 
 > * `ASSIGNMENT_STRATEGY = RANDOM`
 
-### Results
+#### Results
 
 <details><summary> Multi-task Evolution with Random Assignment </summary><br>
 
@@ -104,7 +106,7 @@ For the baseline result, tasks are assigned at random.
     </details>
 </details>
 
-### Observations
+#### Observations
 
 Similar to single-task optimization:
 
@@ -122,7 +124,7 @@ Tasks have priorities and are assigned in order of priority with the best availa
 
 > * `ASSIGNMENT_STRATEGY = ASSIGNMENT_PRIORITY`
 
-### Results
+#### Results
 
 <details><summary> Multi-task Evolution with Greedy Priority-based Assignment </summary><br>
 
@@ -137,21 +139,19 @@ Tasks have priorities and are assigned in order of priority with the best availa
     </details>
 </details>
 
-### Observations
+#### Observations
 
 * In a counter-intuitive result, the overall Population Fitness decreases over time:
   * `F(0) = 0.69`
   * `F(10) = 0.66`
   * `F(100) = 0.60`
-  * Longer-term, the overall Population Fitness plateaus at around `F(100+) = 0.60`.
+  * Longer term, the overall Population Fitness plateaus at around `F(100+) = 0.60`.
 
 > **What happened?**
 >
-> * Because higher-priority tasks get the best available individuals, the fitness score of each individual is not the "best" gene in its genome, but the value of the genome of the task assigned to it.
+> * Because higher-priority tasks get the best available individuals, the fitness score of each individual is not the "best" gene in its genome, but the value of the gene corresponding to the task assigned to it.
 > * If a task (regardless of priority) has individuals with the highest fitness scores, evolution will optimize for that task until a mutation creates an individual with an even higher priority that is assigned to another task.
 > * Evolution will therefore keep optimizing for one task at a time forever.
-
-**This is why we must optimize multi-task evolution with higher-level strategies.**
 
 > Greedy Priority-based Assignment is the best representation of the real world, and we want it to produce results that are not only better than random assignment, but also close to or at-par with the results seen in single-task evolution.
 
@@ -161,7 +161,7 @@ For completeness, let us also look at a third assignment strategy that models in
 
 > * `ASSIGNMENT_STRATEGY = ASSIGNMENT_MATCHING`
 
-### Results
+#### Results
 
 <details><summary> Multi-task Evolution with Assignment Matching </summary><br>
 
@@ -176,17 +176,25 @@ For completeness, let us also look at a third assignment strategy that models in
     </details>
 </details>
 
-### Observations
+#### Observations
 
 * Once again, the overall Population Fitness decreases over time:
   * `F(0) = 0.82`
   * `F(10) = 0.69`
   * `F(100) = 0.62`
-  * Longer-term, the overall Population Fitness again plateaus at around `F(100+) = 0.60`.
+  * Longer term, the overall Population Fitness again plateaus at around `F(100+) = 0.60`.
 
-#### The same limitation
+**The same limitation**
 
 Once again, we see the same issue as in Greedy Priority-based Assignment above: The task with the "best" individuals assigned to it gets optimized for while other tasks have to settle for genes coding for the unused genes of those individuals.
+
+> This shows that using a more sophisticated matching algorithm for task assignment does not improve the decreasing Population Fitness trend seen in priority-based greedy task assignment.
+
+### Inference
+
+Both non-random assignment strategies explored above cause Population Fitness to decrease over time due to excessive local optimization on a single task at the expense of others.
+
+**This is why we must optimize multi-task evolution with higher-level strategies.**
 
 ---
 
@@ -238,7 +246,7 @@ The below results are similar to those in the Greedy Priority-based Assignment s
 
 A common approach to fitness optimization in GAs is to partition the population into as many groups as there are tasks.
 
-Groups are numbered `1` to `T - 1`.
+Groups are numbered `1` to `T`.
 
 **Population Restrictions**
 
@@ -304,6 +312,8 @@ Let us now look at results with these new evolution strategies.
 
 **Population Restrictions**
 
+The excessive restrictions of Artificial Niches are relaxed as follows.
+
 * No restriction is placed on assignment, i.e. any individual can be assigned any task, but
 * An individual with group assignment `r(i) = t` can only reproduce with other individuals `i'` with group assignment `r(i') = t`.
 
@@ -345,6 +355,8 @@ Let us now look at results with these new evolution strategies.
 
 **Population Restrictions**
 
+The excessive restrictions of Artificial Niches are relaxed as follows.
+
 * No restriction is placed on assignment, i.e. any individual can be assigned any task, but
 * An individual with task assignment `a(i) = t` can only reproduce with other individuals `i'` with the task assignment `a(i') = t`.
   * In practice, groups of individuals are dynamically created based on their assignments in each generation and reproduction is then restricted to within those groups as above.
@@ -381,7 +393,9 @@ Let us now look at results with these new evolution strategies.
 
 ## Inference
 
-It can be inferred from these results that the evolution strategy `ALL_RESTRICTIONS` is not only overly-restrictive, it is also suboptimal compared to both of the less-restrictive strategies we have evaluated above.
+It can be inferred from these results that the evolution strategy `ALL_RESTRICTIONS` is not only overly restrictive, but it is also suboptimal compared to both of the less-restrictive strategies we have evaluated above.
+
+By relaxing restrictions, the population maintains some form of "latent diversity" that rigid niches lack, enabling individuals to pivot between tasks more effectively as the population evolves.
 
 **In other words, creation of artificial niches is not an optimal solution to the multi-task fitness optimization problem.**
 
@@ -746,7 +760,7 @@ This unique experiment will be run with the following parameters:
 ### Observations
 
 * Creating less groups than number of tasks produces noticeably worse results.
-  * This is expected as larger groups have to accomodate multiple tasks, and therefore have limitations similar to the evolution strategy `NO_RESTRICTIONS`.
+  * This is expected as larger groups have to accommodate multiple tasks, and therefore have limitations similar to the evolution strategy `NO_RESTRICTIONS`.
   * Interestingly, randomizing task priorities causes a larger drop in performance than randomizing task sizes does. This is the only scenario among all results so far where this pattern is observed.
 * When more groups than tasks are created:
   * There is little effect if task priorities are not randomized.
