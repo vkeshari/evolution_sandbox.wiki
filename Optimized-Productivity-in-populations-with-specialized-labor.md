@@ -753,3 +753,12 @@ This unique experiment will be run with the following parameters:
 ---
 
 # Key Results
+
+Below are the key results from this research:
+
+In populations with specialization of labor and greedy assignment of tasks based on priority:
+* Artificial niche creation is a suboptimal strategy for long-term optimization of population fitness.
+* Individuals should always be allowed to be assigned to whatever task requires them the most.
+* If it is known ahead of time that the number of individuals required for each task will not change (or see little change) over time, the best strategy is to restrict reproduction in each generation to only between individuals that were assigned the same task in that generation.
+* If the number of individuals required for each task can change (or will change), the best strategy is to divide the population into at least as many groups as there are number of tasks and restrict reproduction to individuals within the same group.
+  * Additionally, if the priorities of tasks may also change over time, it is recommended to create as many groups as possible for best results.

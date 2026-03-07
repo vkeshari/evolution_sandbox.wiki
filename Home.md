@@ -56,11 +56,14 @@ Genetic algorithms (GAs) replicate natural selection to solve these problems. Wh
 
 ---
 
-# Optimized Productivity in populations with specialized labor
+# Optimized Productivity in Populations with Specialized Labor
 
 **[[This report | Optimized Productivity in populations with specialized labor]]** contains:
 
-* Experiments
-* Results
+* Experiments in optimizing population fitness with various partition strategies
+* Evaluation of partition strategies with and without randomized task priorities and sizes
+* Evaluation of partition strategies for various combinations of partition parameters
+
+* Jump to: **[Key Results](https://github.com/vkeshari/evolution_sandbox/wiki/Optimized-Productivity-in-populations-with-specialized-labor#key-results)**
 
 ---
