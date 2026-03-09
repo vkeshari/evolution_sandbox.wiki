@@ -1,7 +1,7 @@
 
 [[/images/wiki/wiki_banner.png]]
 
-The Evolution Sandbox is a framework for experimenting with long-term fitness optimization in populations featuring **specialization of labor**. It explores how genetic algorithms can reliably train highly skilled "specialists" in environments where the nature and distribution of tasks vary over time.
+The Evolution Sandbox is a **multi-task evolutionary learning (MTEL)** framework for experimenting with long-term fitness optimization in populations featuring **specialization of labor**. It explores how genetic algorithms can reliably train highly skilled and adaptable "specialists" in environments where the nature and distribution of tasks can vary over time.
 
 ---
 
