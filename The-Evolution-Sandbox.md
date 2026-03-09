@@ -237,9 +237,9 @@ It may seem like a suboptimal choice to use greedy assignment for tasks based on
 * **Autonomous Robots**: Tasks that involve survival will always be higher priority:
   * In the case of nuclear waste management, fixing fuel leaks or fighting fires.
   * In the case of interstellar travel, fixing hull breaches or damaged radiation shielding.
-* **Agentic AI**, recent retirees are the largest, highest-spending and most picky group of travelers, whereas college-age backpackers are the lowest spending and least picky. A travel platform would prioritize the satisfaction of the former group vs the latter to maximize profit.
+* **Agentic AI**: Recent retirees are the largest, highest-spending and most picky group of travelers, whereas college-age backpackers are the lowest spending and least picky. A travel platform would prioritize the satisfaction of the former group vs the latter to maximize profit.
 
-While we will briefly experiment with other assignment strategies in the accompanying report, greedy priority-based assignment works best for the purpose of our simulation.
+While we will briefly experiment with other assignment strategies in the accompanying report, greedy priority-based assignment works best for the purpose of our problem statement.
 
 ---
 
