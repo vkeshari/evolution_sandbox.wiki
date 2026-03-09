@@ -53,7 +53,7 @@ Genetic algorithms (GAs) replicate natural selection to solve these problems. Wh
 **[[This overview | The Evolution Sandbox]]** contains:
 
 * An introduction to **Genetic Algorithms (GAs)**
-* The experimental setup for the Evolution Sandbox
+* The experimental setup for the **Evolution Sandbox**
 * A short example demonstrating GA mechanics in the Evolution Sandbox
 
 ---
@@ -66,6 +66,6 @@ Genetic algorithms (GAs) replicate natural selection to solve these problems. Wh
 * Evaluation of partition strategies with and without randomized task priorities and sizes
 * Evaluation of partition strategies for various combinations of partition parameters
 
-* Jump to: **[Key Results](https://github.com/vkeshari/evolution_sandbox/wiki/Optimized-Productivity-in-Populations-with-Specialized-Labor#key-results)**
+> Jump to: **[Key Results](https://github.com/vkeshari/evolution_sandbox/wiki/Optimized-Productivity-in-Populations-with-Specialized-Labor#key-results)**
 
 ---
