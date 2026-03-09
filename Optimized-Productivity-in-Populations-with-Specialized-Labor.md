@@ -78,7 +78,7 @@ As expected:
 
 ## Multi-task Evolution
 
-With multiple tasks, we need a strategy for task assignment. Three assignment strategies are explored below, along with their results on evolution.
+With multiple tasks, a strategy for task assignment is needed. Three assignment strategies are explored below, along with their results on evolution.
 
 **Population Parameters:**
 
@@ -116,7 +116,7 @@ Similar to single-task optimization:
   * `F(0) = 0.52`
   * `F(10) = 0.70`
   * `F(100) = 0.72`
-* However, `F` does not show as much improvement after `100` iterations as we saw in the single-task example.
+* However, `F` does not show as much improvement after `100` iterations as seen in the single-task example.
 
 ### Greedy Priority-based Assignment
 
@@ -186,7 +186,7 @@ For completeness, let us also look at a third assignment strategy that models in
 
 **The same limitation**
 
-Once again, we see the same issue as in Greedy Priority-based Assignment above: The task with the "best" individuals assigned to it gets optimized for while other tasks have to settle for genes coding for the unused genes of those individuals.
+The same issue as with Greedy Priority-based Assignment is observed: The task with the "best" individuals assigned to it gets optimized for while other tasks have to settle for genes coding for the unused genes of those individuals.
 
 > This shows that using a more sophisticated matching algorithm for task assignment does not improve the decreasing Population Fitness trend seen in priority-based greedy task assignment.
 
@@ -295,9 +295,9 @@ When a population is split into groups or artificial niches, two restrictions ar
 * An individual can only be assigned the task corresponding to its group
 * An individual can only reproduce with other individuals in its group
 
-We ask the following question:
+Let's ask the following question:
 
-**What happens if we only place one of these restrictions on individuals?**
+**What happens if only one of these restrictions at a time is placed on individuals?**
 
 The following new strategies appear:
 
@@ -345,7 +345,7 @@ The excessive restrictions of Artificial Niches are relaxed as follows.
 
 * It can also be seen that individuals in each group have implicitly developed a specialization in one of the tasks.
 
-> **This is a shocking result.**
+> **This is a surprising result.**
 >
 > Not only has reducing restrictions on the population produced better (albeit slower) results, the groups have developed similar task specializations as if both restrictions were enforced.
 
@@ -387,13 +387,13 @@ The excessive restrictions of Artificial Niches are relaxed as follows.
   * The overall Population Fitness plateaus at around `F(100+) = 0.97`.
 * Note that the groups shown in these graphs are created dynamically in each generation based on individuals' assignments. They disappear when the population is replaced by the next generation.
 
-> **This is another shocking result.**
+> **This is another surprising result.**
 >
 > Not only does this strategy produce the same results and in a similar number of iterations as `ALL_RESTRICTIONS`, it also outperforms it long-term similar to `CROSSOVER_BY_GROUP_ONLY`.
 
 ## Inference
 
-It can be inferred from these results that the evolution strategy `ALL_RESTRICTIONS` is not only overly restrictive, but it is also suboptimal compared to both of the less-restrictive strategies we have evaluated above.
+It can be inferred from these results that the evolution strategy `ALL_RESTRICTIONS` is not only overly restrictive, but it is also suboptimal compared to both of the less-restrictive strategies introduced above.
 
 By relaxing restrictions, the population maintains some form of "latent diversity" that rigid niches lack, enabling individuals to pivot between tasks more effectively as the population evolves.
 
@@ -405,7 +405,7 @@ By relaxing restrictions, the population maintains some form of "latent diversit
 
 In the above experiments, population size, number of tasks and number of iterations were all kept small to visually demonstrate differences in evolution strategies. Now, these evolution strategies can be compared on larger populations, more tasks and for many more iterations.
 
-In this section, we will use the following parameters in each simulation:
+In this section, the following parameters are used in each simulation:
  
 **Population Parameters:**
 
@@ -602,7 +602,7 @@ A similar closer look at the first 100 iterations of the same experiments, but w
 
 The observations are the same as earlier, but the second set of graphs makes the resilience of each strategy to task randomization more clear.
 
-In particular we note that:
+In particular it is observed that:
 * `CROSSOVER_BY_ASSIGNMENT_ONLY` optimizes quickly regardless of randomization, with varying results in long-term optimization.
 * `CROSSOVER_BY_GROUP_ONLY` optimizes better long-term, with only the speed of optimization affected by randomization.
 
