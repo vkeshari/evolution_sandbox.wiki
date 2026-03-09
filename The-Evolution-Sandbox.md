@@ -25,7 +25,7 @@ The measured or estimated performance of an individual on each task (based on it
 >
 > * For animals, it is their performance (measured or estimated) on their various possible real-world jobs.
 > * For robots, it is their performance (measured or estimated) on tasks like fire-fighting, fixing hull-breaches or nuclear fuel leaks, recycling components of robots, assembling new robots, maintaining the "master" computer, operating scientific equipment etc.
-> * For Travel Agentic AI, it might be the (measured or estimated) satisfaction of clients with the travel plans provided by that individual for each travel profile.
+> * For Travel Agentic AI, it might be the (measured or estimated) satisfaction of clients with the travel plans provided by that agent for each travel profile.
 
 ## Selection
 
