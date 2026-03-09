@@ -13,7 +13,7 @@ In Agentic AI, the goal is to develop models capable of executing interdependent
 
 **Example: Travel Planning**
 
-Travel planning is a high-dimensional constraint problem, which generic AI chatbots usually struggle with. There is no one-size-fits-all solution because "work" is defined by unique personas:
+Travel planning is a high-dimensional constraint problem, which generic AI chatbots usually struggle with. There is no one-size-fits-all solution because requirements are defined by unique client personas:
 
 * **The Backpacker:** Prefers public transit and outdoor activities.
 * **The Academic:** Focuses on museums and places of historical significance.
